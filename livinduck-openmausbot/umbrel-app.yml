@@ -10,7 +10,7 @@ description: >-
 
 
   In Settings → Desktops & browser, set up Private desktops, prepare the image
-  and choose Per bot. Assign Private desktop in the bot's Screen panel.
+  once. New installs use Per bot isolation. Assign Private desktop in the bot's Screen panel.
   The initial download needs several gigabytes. Budget 4 GiB RAM and two
   CPUs per running desktop. A dedicated privileged Docker engine manages
   these desktops. App data, engine credentials and desktop storage persist

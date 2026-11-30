@@ -40,6 +40,18 @@ services:
       interval: 5s
       timeout: 4s
       retries: 30
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        umask 077
+        mkdir -p /data/.openmausbot
+        if [ ! -e /data/.openmausbot/config.json ]; then
+          printf '%s\n' '{"localVm":{"mode":"per-bot","maxInstances":2}}' > /data/.openmausbot/config.json.new
+          mv /data/.openmausbot/config.json.new /data/.openmausbot/config.json
+        fi
+        umask 022
+        exec node dist-server/server-launcher.js
     shm_size: 512m
     environment:
       PATH: /cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
