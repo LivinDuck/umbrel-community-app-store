@@ -33,9 +33,23 @@ jobs:
           location=$(curl -fsS -D - -o /dev/null -H "Origin: https://$gateway:8080" --data-urlencode "password=$APP_PASSWORD" "http://$gateway:8080/setup" | tr -d '\r' | sed -n 's/^[Ll]ocation: \/pair#code=//p')
           test -n "$location"
           token=$(curl -fsS -H 'Content-Type: application/json' -d "$(jq -nc --arg code "$location" '{code:$code}')" "http://$gateway:8080/api/pair" | jq -er .token)
-          for action in pull run screenshot stop start screenshot; do
-            curl -H "Authorization: Bearer $token" --fail-with-body -sS -X POST -H 'Content-Type: application/json' -d '{}' "http://$gateway:8080/api/local-computer/$action" > "$RUNNER_TEMP/desktop.json" || { head -c 500 "$RUNNER_TEMP/desktop.json"; exit 1; }
-            if [[ "$action" == screenshot ]]; then jq -e '.image | startswith("data:image/")' "$RUNNER_TEMP/desktop.json"; fi
+          empty='{}'
+          api() {
+            curl -fsS -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -X "$1" -d "${3:-$empty}" "http://$gateway:8080/api/$2"
+          }
+          api POST local-computer/pull > /dev/null
+          api PATCH config '{"localVm":{"mode":"per-bot","maxInstances":2}}' > /dev/null
+          bot=$(api POST bots '{"name":"Desktop test","computer":"vm"}' | jq -er .bot.id)
+          desktop="bots/$bot/local-computer"
+          for action in run stop start; do
+            api POST "$desktop/$action" > /dev/null
+            if [[ "$action" != stop ]]; then
+              for attempt in {1..60}; do
+                if api POST "$desktop/screenshot" > "$RUNNER_TEMP/frame.json" && jq -e '.image | startswith("data:image/")' "$RUNNER_TEMP/frame.json"; then break; fi
+                if [[ "$attempt" == 60 ]]; then exit 1; fi
+                sleep 2
+              done
+            fi
           done
       - if: failure()
         working-directory: livinduck-openmausbot

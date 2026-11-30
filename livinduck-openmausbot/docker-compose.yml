@@ -35,6 +35,11 @@ services:
       engine:
         condition: service_healthy
     group_add: ["0"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8799/api/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
     shm_size: 512m
     environment:
       PATH: /cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
