@@ -6,9 +6,7 @@ version: "0.1.187"
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
-  Requires umbrelOS 2.0 with HTTPS configured. Open the server container's
-  terminal in Umbrel and run openmausbot pair. Open the app tile and enter
-  the one-time code, then connect your model provider in Settings.
+  Requires umbrelOS 2.0 with HTTPS configured. Open the app tile, enter the app password shown by Umbrel and connect your model provider in Settings.
 
 
   In Settings → Desktops & browser, set up Private desktops, prepare the image
@@ -24,7 +22,8 @@ repo: https://github.com/milind-soni/OpenMausBot
 support: https://github.com/LivinDuck/umbrel-community-app-store/issues
 port: 39432
 gallery: []
-path: ""
+path: "/setup"
+deterministicPassword: true
 requiresHttps: true
 defaultUsername: ""
 defaultPassword: ""

@@ -19,19 +19,22 @@ jobs:
         working-directory: livinduck-openmausbot
         shell: bash
         run: |
-          export APP_DATA_DIR="$PWD" DEVICE_DOMAIN_NAME=localhost
+          export APP_PASSWORD="$(openssl rand -hex 16)" APP_DATA_DIR="$PWD" DEVICE_DOMAIN_NAME=localhost
           sudo env APP_DATA_DIR="$PWD" hooks/pre-start
           # Umbrel supplies the app proxy. Run the three packaged services.
           sed '/^  app_proxy:/,/^  engine:/{ /^  engine:/!d; }' docker-compose.yml > smoke.yml
           export COMPOSE_FILE=smoke.yml
           docker compose up -d --wait
-          gateway=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(docker compose ps -q gateway)")
+          gateway=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(docker compose ps -q engine)")
           curl -fsSL --retry-all-errors --retry 5 "http://$gateway:8080/pair" -o "$RUNNER_TEMP/pair.html"
           grep -iq '<html' "$RUNNER_TEMP/pair.html"
           code=$(curl -s -o /dev/null -w '%{http_code}' "http://$gateway:8080/api/local-computer")
           [[ "$code" == 401 || "$code" == 403 ]]
+          location=$(curl -fsS -D - -o /dev/null -H "Origin: https://$gateway:8080" --data-urlencode "password=$APP_PASSWORD" "http://$gateway:8080/setup" | tr -d '\r' | sed -n 's/^[Ll]ocation: \/pair#code=//p')
+          test -n "$location"
+          token=$(curl -fsS -H 'Content-Type: application/json' -d "$(jq -nc --arg code "$location" '{code:$code}')" "http://$gateway:8080/api/pair" | jq -er .token)
           for action in pull run screenshot stop start screenshot; do
-            docker compose exec -T server curl --fail-with-body -sS -X POST -H 'Content-Type: application/json' -d '{}' "http://localhost:8799/api/local-computer/$action" > "$RUNNER_TEMP/desktop.json" || { head -c 500 "$RUNNER_TEMP/desktop.json"; exit 1; }
+            curl -H "Authorization: Bearer $token" --fail-with-body -sS -X POST -H 'Content-Type: application/json' -d '{}' "http://$gateway:8080/api/local-computer/$action" > "$RUNNER_TEMP/desktop.json" || { head -c 500 "$RUNNER_TEMP/desktop.json"; exit 1; }
             if [[ "$action" == screenshot ]]; then jq -e '.image | startswith("data:image/")' "$RUNNER_TEMP/desktop.json"; fi
           done
       - if: failure()
