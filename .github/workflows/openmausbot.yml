@@ -30,7 +30,9 @@ jobs:
           grep -iq '<html' "$RUNNER_TEMP/pair.html"
           code=$(curl -s -o /dev/null -w '%{http_code}' "http://$gateway:8080/api/local-computer")
           [[ "$code" == 401 || "$code" == 403 ]]
-          location=$(curl -fsS -D - -o /dev/null -H "Origin: https://$gateway:8080" --data-urlencode "password=$APP_PASSWORD" "http://$gateway:8080/setup" | tr -d '\r' | sed -n 's/^[Ll]ocation: \/pair#code=//p')
+          nonce=$(curl -fsS "http://$gateway:8080/setup" | sed -n 's/.*name="nonce" value="\([a-f0-9]*\)".*/\1/p')
+          test "${#nonce}" -eq 64
+          location=$(curl -fsS -D - -o /dev/null -H "Origin: null" -b "__Host-maus-pair=$nonce" --data-urlencode "nonce=$nonce" --data-urlencode "password=$APP_PASSWORD" "http://$gateway:8080/setup" | tr -d '\r' | sed -n 's/^[Ll]ocation: \/pair#code=//p')
           test -n "$location"
           token=$(curl -fsS -H 'Content-Type: application/json' -d "$(jq -nc --arg code "$location" '{code:$code}')" "http://$gateway:8080/api/pair" | jq -er .token)
           empty='{}'

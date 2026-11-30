@@ -80,7 +80,7 @@ services:
       APP_PASSWORD: ${APP_PASSWORD}
       OMB_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
     volumes:
-      - ${APP_DATA_DIR}/pair.mjs:/pair.mjs:ro
+      - ${APP_DATA_DIR}/hooks/pair.mjs:/pair.mjs:ro
       - ${APP_DATA_DIR}/data/home:/data
 
   gateway:
