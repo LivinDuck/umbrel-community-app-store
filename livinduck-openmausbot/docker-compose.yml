@@ -1,0 +1,59 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: livinduck-openmausbot_gateway_1
+      APP_PORT: 8080
+      PROXY_AUTH_WHITELIST: /hooks/*
+
+  engine:
+    image: docker:29.8.2-dind@sha256:7dcdfc4a20246236f558175182ccace1eb15a41bd3eb119dd2284f393498b7c1
+    privileged: true
+    restart: on-failure
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cp /usr/local/bin/docker /cli/docker.new
+        mv /cli/docker.new /cli/docker
+        exec dockerd-entrypoint.sh dockerd --host=unix:///run/maus/docker.sock --group=root --feature=containerd-snapshotter=false --log-driver=local
+    volumes:
+      - ${APP_DATA_DIR}/data/engine:/var/lib/docker
+      - ${APP_DATA_DIR}/data/run:/run/maus
+      - ${APP_DATA_DIR}/data/cli:/cli
+      - ${APP_DATA_DIR}/data/home:/data
+    healthcheck:
+      test: ["CMD", "docker", "-H", "unix:///run/maus/docker.sock", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  server:
+    image: ghcr.io/milind-soni/openmausbot:v0.1.187@sha256:3a7b40b249e2f3190259579af36aaa81657a07807e48a326c27a12bfe840fc05
+    restart: on-failure
+    network_mode: service:engine
+    depends_on:
+      engine:
+        condition: service_healthy
+    group_add: ["0"]
+    shm_size: 512m
+    environment:
+      PATH: /cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      DOCKER_HOST: unix:///run/maus/docker.sock
+      DOCKER_BUILDKIT: "0"
+      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
+      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_SERVER_NAME: Umbrel
+      OMB_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
+      OMB_WEBHOOK_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
+    volumes:
+      - ${APP_DATA_DIR}/data/home:/data
+      - ${APP_DATA_DIR}/data/run:/run/maus
+      - ${APP_DATA_DIR}/data/cli:/cli:ro
+      - ${APP_DATA_DIR}/data/edge:/run/openmausbot
+
+  gateway:
+    image: nginx:1.30.5-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${APP_DATA_DIR}/data/edge:/run/openmausbot:ro

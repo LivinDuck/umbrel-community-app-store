@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+cd "${APP_DATA_DIR}/data"
+mkdir -p home engine run edge cli
+chown 1001:1001 home edge
+chmod 700 home
+chmod 755 edge
