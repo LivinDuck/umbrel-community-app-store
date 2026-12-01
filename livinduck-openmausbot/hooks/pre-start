@@ -5,3 +5,41 @@ mkdir -p home engine run edge cli
 chown 1001:1001 home edge
 chmod 700 home
 chmod 755 edge
+
+# Umbrel copies hooks on package updates. Refresh the gateway config before Compose starts.
+config=$(mktemp "${APP_DATA_DIR}/nginx.conf.XXXXXX")
+trap 'rm -f "$config"' EXIT
+cat > "$config" <<'NGINX'
+pid /tmp/nginx.pid;
+worker_processes auto;
+events { worker_connections 1024; }
+http {
+  client_body_temp_path /tmp/client;
+  proxy_temp_path /tmp/proxy;
+  fastcgi_temp_path /tmp/fastcgi;
+  uwsgi_temp_path /tmp/uwsgi;
+  scgi_temp_path /tmp/scgi;
+  access_log off;
+  map $http_upgrade $connection_upgrade { default upgrade; '' ''; }
+  upstream maus { server 127.0.0.1:8799; }
+  upstream hooks { server unix:/run/openmausbot/hooks.sock; }
+  server {
+    listen 8080;
+    absolute_redirect off;
+    client_max_body_size 0;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_read_timeout 1h;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    location = /setup { return 303 /; }
+    location / { proxy_pass http://maus; }
+    location /hooks/ { proxy_pass http://hooks; }
+  }
+}
+NGINX
+chmod 644 "$config"
+mv -fT "$config" "${APP_DATA_DIR}/nginx.conf"

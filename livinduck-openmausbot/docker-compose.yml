@@ -77,5 +77,5 @@ services:
     network_mode: service:engine
     user: "1001:1001"
     volumes:
-      - ${APP_DATA_DIR}/hooks/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${APP_DATA_DIR}/nginx.conf:/etc/nginx/nginx.conf:ro
       - ${APP_DATA_DIR}/data/edge:/run/openmausbot:ro
