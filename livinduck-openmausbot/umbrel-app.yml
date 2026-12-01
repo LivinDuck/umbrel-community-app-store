@@ -3,12 +3,12 @@ id: livinduck-openmausbot
 defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.187-2"
-releaseNotes: Open the MausBot server shell from Umbrel Terminal for account login and other CLI commands.
+version: "0.1.187-3"
+releaseNotes: The tile opens MausBot directly. Pair new devices with openmausbot pair in the app terminal.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
-  Requires umbrelOS 2.0 with HTTPS configured. Open the app tile, enter the app password shown by Umbrel and connect your model provider in Settings.
+  Requires umbrelOS 2.0 with HTTPS configured. Open the app tile. For a new device, run openmausbot pair in the OpenMausBot terminal and enter the code in MausBot. Connect your model provider in Settings.
 
 
   In Settings → Desktops & browser, set up Private desktops, prepare the image
@@ -24,8 +24,7 @@ repo: https://github.com/milind-soni/OpenMausBot
 support: https://github.com/LivinDuck/umbrel-community-app-store/issues
 port: 39432
 gallery: []
-path: "/setup"
-deterministicPassword: true
+path: ""
 requiresHttps: true
 defaultUsername: ""
 defaultPassword: ""

@@ -51,6 +51,9 @@ services:
           mv /data/.openmausbot/config.json.new /data/.openmausbot/config.json
         fi
         umask 022
+        if [ -f /data/.openmausbot/umbrel-tunnel-enabled ]; then
+          exec openmausbot serve --tunnel
+        fi
         exec node dist-server/server-launcher.js
     shm_size: 512m
     environment:
@@ -68,26 +71,11 @@ services:
       - ${APP_DATA_DIR}/data/cli:/cli:ro
       - ${APP_DATA_DIR}/data/edge:/run/openmausbot
 
-  pairing:
-    image: ghcr.io/milind-soni/openmausbot:v0.1.187@sha256:3a7b40b249e2f3190259579af36aaa81657a07807e48a326c27a12bfe840fc05
-    network_mode: service:engine
-    depends_on:
-      server:
-        condition: service_healthy
-    restart: on-failure
-    command: ["node", "/pair.mjs"]
-    environment:
-      APP_PASSWORD: ${APP_PASSWORD}
-      OMB_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
-    volumes:
-      - ${APP_DATA_DIR}/hooks/pair.mjs:/pair.mjs:ro
-      - ${APP_DATA_DIR}/data/home:/data
-
   gateway:
     image: nginx:1.30.5-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
     restart: on-failure
     network_mode: service:engine
     user: "1001:1001"
     volumes:
-      - ${APP_DATA_DIR}/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${APP_DATA_DIR}/hooks/nginx.conf:/etc/nginx/nginx.conf:ro
       - ${APP_DATA_DIR}/data/edge:/run/openmausbot:ro
