@@ -1,9 +1,10 @@
 manifestVersion: 2
 id: livinduck-openmausbot
+defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.187-1"
-releaseNotes: Fix browser pairing when accessing Umbrel through a proxy or Tailscale.
+version: "0.1.187-2"
+releaseNotes: Open the MausBot server shell from Umbrel Terminal for account login and other CLI commands.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
