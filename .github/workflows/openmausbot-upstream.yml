@@ -1,0 +1,38 @@
+name: Notify T3 about OpenMausBot updates
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: openmausbot-upstream-notification
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-24.04
+    steps:
+      - id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api repos/milind-soni/OpenMausBot/commits/main --jq .sha)
+          release=$(gh api repos/milind-soni/openmausbot-releases/releases/latest --jq .tag_name)
+          jq -n --arg head "$head" --arg release "$release" '{repository:"milind-soni/OpenMausBot",head:$head,release:$release}' > event.json
+          echo "key=maus-upstream-v1-$(sha256sum event.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: delivered
+        uses: actions/cache/restore@v4
+        with:
+          path: event.json
+          key: ${{ steps.upstream.outputs.key }}
+          lookup-only: true
+      - if: steps.delivered.outputs.cache-hit != 'true'
+        env:
+          WEBHOOK: ${{ secrets.OPENMAUSBOT_T3_WEBHOOK }}
+        run: curl -fsS --max-time 30 -o /dev/null -H 'Content-Type: application/json' --data-binary @event.json "$WEBHOOK"
+      - if: steps.delivered.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: event.json
+          key: ${{ steps.upstream.outputs.key }}
