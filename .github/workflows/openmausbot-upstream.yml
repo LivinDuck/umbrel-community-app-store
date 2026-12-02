@@ -4,7 +4,7 @@ on:
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: openmausbot-upstream-notification
   cancel-in-progress: false
@@ -18,23 +18,20 @@ jobs:
         run: |
           set -euo pipefail
           head=$(gh api repos/milind-soni/OpenMausBot/commits/main --jq .sha)
-          fork=$(gh api repos/LivinDuck/OpenMausBot/commits/main --jq .sha)
           release=$(gh api repos/milind-soni/openmausbot-releases/releases/latest --jq .tag_name)
-          jq -n --arg head "$head" --arg fork "$fork" --arg release "$release" '{repository:"milind-soni/OpenMausBot",head:$head,fork:$fork,release:$release}' > event.json
-          echo "key=maus-upstream-v1-$(sha256sum event.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - id: delivered
-        uses: actions/cache/restore@v4
-        with:
-          path: event.json
-          key: ${{ steps.upstream.outputs.key }}
-          lookup-only: true
-      - if: steps.delivered.outputs.cache-hit != 'true'
+          jq -n --arg head "$head" --arg release "$release" '{repository:"milind-soni/OpenMausBot",head:$head,release:$release}' > event.json
+          gh api "repos/$GITHUB_REPOSITORY/contents/upstream.json?ref=openmausbot-watcher-state" > previous.json
+          jq -r .content previous.json | base64 -d > previous-state.json
+          if ! cmp -s previous-state.json event.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.upstream.outputs.changed == 'true'
         env:
           WEBHOOK: ${{ secrets.OPENMAUSBOT_T3_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           curl -fsS --max-time 30 -o /dev/null -H 'Content-Type: application/json' --data-binary @event.json "$WEBHOOK"
-      - if: steps.delivered.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: event.json
-          key: ${{ steps.upstream.outputs.key }}
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/upstream.json" \
+            -f branch=openmausbot-watcher-state -f message="Record delivered upstream update" \
+            -f sha="$(jq -r .sha previous.json)" -f content="$(base64 -w0 event.json)" >/dev/null
