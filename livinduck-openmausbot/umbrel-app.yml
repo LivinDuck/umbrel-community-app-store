@@ -3,8 +3,8 @@ id: livinduck-openmausbot
 defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.191-1"
-releaseNotes: Built from upstream main with Mihomo Fake-IP support enabled for the built-in browser. The server uses the synthetic DNS answer directly. Leave the Browser proxy field empty when Mihomo handles routing.
+version: "0.1.192"
+releaseNotes: Updates OpenMausBot to 0.1.192. Existing desktops and settings use the same data format, and the built-in browser continues to support Mihomo Fake-IP routing by default.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.

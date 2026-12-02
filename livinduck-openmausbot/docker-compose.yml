@@ -28,7 +28,7 @@ services:
       retries: 40
 
   server:
-    image: ghcr.io/livinduck/openmausbot:fork-be35c81a008e23f4fd0888e9741ee07d40ec49ad@sha256:d2b8e27016eb29d61864295ee33b5f3f1d547ec690a7fbcba09727eb5ad3b8da
+    image: ghcr.io/livinduck/openmausbot:fork-ec47b15ccf4de4e72f01eca170f9d33bead47295@sha256:efa930346a42bbfa6cf65126c5d1af1ac41f776c43f2967b19d42f20c0e87953
     restart: on-failure
     network_mode: service:engine
     depends_on:
