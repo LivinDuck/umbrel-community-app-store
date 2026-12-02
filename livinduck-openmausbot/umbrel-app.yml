@@ -3,8 +3,8 @@ id: livinduck-openmausbot
 defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.187-4"
-releaseNotes: Adds opt-in DNS fallback for the built-in browser on networks using synthetic DNS. Set the resolver in /data/.openmausbot/umbrel-browser-real-dns and restart the app.
+version: "0.1.191-1"
+releaseNotes: Built from upstream main with Mihomo Fake-IP support enabled for the built-in browser. The server uses the synthetic DNS answer directly. Leave the Browser proxy field empty when Mihomo handles routing.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
@@ -20,7 +20,7 @@ description: >-
 developer: Milind Soni and contributors
 website: https://openmausbot.com
 dependencies: []
-repo: https://github.com/milind-soni/OpenMausBot
+repo: https://github.com/LivinDuck/OpenMausBot
 support: https://github.com/LivinDuck/umbrel-community-app-store/issues
 port: 39432
 gallery: []
@@ -30,4 +30,4 @@ defaultUsername: ""
 defaultPassword: ""
 submitter: LivinDuck
 submission: https://github.com/LivinDuck/umbrel-community-app-store
-icon: https://raw.githubusercontent.com/milind-soni/OpenMausBot/v0.1.187/public/app-icon-512.png
+icon: https://raw.githubusercontent.com/LivinDuck/OpenMausBot/be35c81a008e23f4fd0888e9741ee07d40ec49ad/public/app-icon-512.png

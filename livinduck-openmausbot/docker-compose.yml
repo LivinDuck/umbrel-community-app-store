@@ -28,7 +28,7 @@ services:
       retries: 40
 
   server:
-    image: ghcr.io/livinduck/openmausbot:0.1.187-dns-08175796e323131bd60ca9cafdef717d7a5b542f@sha256:9ef3828ff812cfe57becbbbc06c999ab1f03f20172a77867d89faba143f57a51
+    image: ghcr.io/livinduck/openmausbot:fork-be35c81a008e23f4fd0888e9741ee07d40ec49ad@sha256:d2b8e27016eb29d61864295ee33b5f3f1d547ec690a7fbcba09727eb5ad3b8da
     restart: on-failure
     network_mode: service:engine
     depends_on:
@@ -50,9 +50,6 @@ services:
           printf '%s\n' '{"localVm":{"mode":"per-bot","maxInstances":2}}' > /data/.openmausbot/config.json.new
           mv /data/.openmausbot/config.json.new /data/.openmausbot/config.json
         fi
-        if [ -s /data/.openmausbot/umbrel-browser-real-dns ]; then
-          export OMB_BROWSER_REAL_DNS="$$(cat /data/.openmausbot/umbrel-browser-real-dns)"
-        fi
         umask 022
         if [ -f /data/.openmausbot/umbrel-tunnel-enabled ]; then
           exec openmausbot serve --tunnel
@@ -65,6 +62,7 @@ services:
       DOCKER_BUILDKIT: "0"
       OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
       OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_BROWSER_ALLOW_FAKE_IP: "${OMB_BROWSER_ALLOW_FAKE_IP:-1}"
       OMB_SERVER_NAME: Umbrel
       OMB_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
       OMB_WEBHOOK_PUBLIC_URL: https://${DEVICE_DOMAIN_NAME}:39432
