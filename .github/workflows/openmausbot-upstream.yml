@@ -18,8 +18,9 @@ jobs:
         run: |
           set -euo pipefail
           head=$(gh api repos/milind-soni/OpenMausBot/commits/main --jq .sha)
+          fork=$(gh api repos/LivinDuck/OpenMausBot/commits/main --jq .sha)
           release=$(gh api repos/milind-soni/openmausbot-releases/releases/latest --jq .tag_name)
-          jq -n --arg head "$head" --arg release "$release" '{repository:"milind-soni/OpenMausBot",head:$head,release:$release}' > event.json
+          jq -n --arg head "$head" --arg fork "$fork" --arg release "$release" '{repository:"milind-soni/OpenMausBot",head:$head,fork:$fork,release:$release}' > event.json
           echo "key=maus-upstream-v1-$(sha256sum event.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - id: delivered
         uses: actions/cache/restore@v4
