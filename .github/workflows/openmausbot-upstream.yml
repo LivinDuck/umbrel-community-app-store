@@ -30,7 +30,8 @@ jobs:
       - if: steps.delivered.outputs.cache-hit != 'true'
         env:
           WEBHOOK: ${{ secrets.OPENMAUSBOT_T3_WEBHOOK }}
-        run: curl -fsS --max-time 30 -o /dev/null -H 'Content-Type: application/json' --data-binary @event.json "$WEBHOOK"
+        run: |
+          curl -fsS --max-time 30 -o /dev/null -H 'Content-Type: application/json' --data-binary @event.json "$WEBHOOK"
       - if: steps.delivered.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
