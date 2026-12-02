@@ -1,39 +1,36 @@
-name: Build patched OpenMausBot server
+name: Build OpenMausBot fork image
 on:
   workflow_dispatch:
   push:
     paths:
-      - sources/openmausbot/**
+      - sources/openmausbot/revision
       - .github/workflows/openmausbot-image.yml
 permissions:
   contents: read
   packages: write
+env:
+  IMAGE: ghcr.io/livinduck/openmausbot
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, arch: amd64 }
+          - { runner: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
+      - id: source
+        run: |
+          ref=$(cat sources/openmausbot/revision)
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
-          repository: milind-soni/OpenMausBot
-          ref: 238f2c67eae3018c17ee4ac2431f7a818d279fff
-          path: upstream
+          repository: LivinDuck/OpenMausBot
+          ref: ${{ steps.source.outputs.ref }}
+          path: fork
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Build the patched bundle from the pinned release
-        working-directory: upstream
-        env:
-          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: |
-          git apply ../sources/openmausbot/openmausbot-browser-dns.patch
-          npm install -g pnpm@10.33.0
-          pnpm install --frozen-lockfile
-          pnpm build:server
-          grep -l OMB_BROWSER_REAL_DNS dist-server/*.js >/dev/null
-          cp -r dist-server ../sources/openmausbot/
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
@@ -41,8 +38,34 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
+        id: build
         with:
-          context: sources/openmausbot
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ghcr.io/livinduck/openmausbot:0.1.187-dns-${{ github.sha }}
+          context: fork
+          target: server
+          platforms: linux/${{ matrix.arch }}
+          provenance: false
+          labels: org.opencontainers.image.revision=${{ steps.source.outputs.ref }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      - run: echo '${{ steps.build.outputs.digest }}' > digest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.arch }}
+          path: digest
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          path: digests
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          ref=$(cat sources/openmausbot/revision)
+          docker buildx imagetools create -t "$IMAGE:fork-$ref" "$IMAGE@$(cat digests/digest-amd64/digest)" "$IMAGE@$(cat digests/digest-arm64/digest)"
