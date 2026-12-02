@@ -184,7 +184,7 @@ def main(auth, upgrade=False):
             assert int(mode) == 0o600
 
             previous_push_key = None
-            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-')):
+            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-')):
                 previous_push_key = json.loads(request('/murmur/notifications')[1])['key']
 
             if upgrade:
@@ -280,6 +280,7 @@ if __name__ == '__main__':
         'ghcr.io/livinduck/murmur-web:0.13.0-patch.1-83ed9a8f71c47a14bd24285287a29fd6fed91370@sha256:6a5f3a7933e7a9cf45683462381bd35ef289e878f7b60eb0cd5a7d699c51ec82',
         'ghcr.io/livinduck/murmur-web:0.15.0-patch.1-d71341701e5cdfefc825fb0cda66cc5d1c08d1c9@sha256:f2477cba4a4c9028947a94266249c8754698474db7aac14f40eebf10a8ca3b22',
         'ghcr.io/livinduck/murmur-web:0.15.2-patch.1-b75060ba8edab67796afddbbc40b0c33302b9d93@sha256:ca8e76809331b483d35c1a624db8b740653f2aa58642f553cea0d44db536acf5',
+        'ghcr.io/livinduck/murmur-web:0.15.3-patch.1-9e1b7b1cb899c5825430506112a1cdb59caaa073@sha256:bf2d9c14f76d93856757192a9c3ef33afdb185a3da6f345099d50a3fafef80fe',
     ):
         for auth in ('token', 'password'):
             main(auth, upgrade=upgrade)

@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.15.3-patch.1"
+version: "0.15.4-patch.1"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires the separate
@@ -26,9 +26,9 @@ description: >-
   Murmur app's bundled Hermes. Additional remote Hermes servers can be added in
   Settings. Saved connections and their credentials can be edited there.
 releaseNotes: >-
-  Updates Murmur to 0.15.3. Quiet routine runs stay out of the results list
-  even when the agent's nothing-to-report marker is misspelled, incomplete,
-  or formatted as code. Updates Hermes client compatibility to 0.23.4.
+  Updates Murmur to 0.15.4 with Hermes 0.23.5 client compatibility.
+  Hermes-side file-reading and search improvements require updating the
+  separate Hermes Agent app; this package updates Murmur only.
 
 
   Retains the Android HTTPS decoder fix: stalled H.264 checks cannot block
@@ -37,7 +37,7 @@ releaseNotes: >-
   are preserved. No Hermes container is bundled or updated.
 
 
-  Upstream changes: https://github.com/getumbrel/murmur/releases/tag/v0.15.3
+  Upstream changes: https://github.com/getumbrel/murmur/releases/tag/v0.15.4
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:
