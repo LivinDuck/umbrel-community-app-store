@@ -28,7 +28,7 @@ services:
       retries: 40
 
   server:
-    image: ghcr.io/milind-soni/openmausbot:v0.1.187@sha256:3a7b40b249e2f3190259579af36aaa81657a07807e48a326c27a12bfe840fc05
+    image: ghcr.io/livinduck/openmausbot:0.1.187-dns-08175796e323131bd60ca9cafdef717d7a5b542f@sha256:9ef3828ff812cfe57becbbbc06c999ab1f03f20172a77867d89faba143f57a51
     restart: on-failure
     network_mode: service:engine
     depends_on:
@@ -49,6 +49,9 @@ services:
         if [ ! -e /data/.openmausbot/config.json ]; then
           printf '%s\n' '{"localVm":{"mode":"per-bot","maxInstances":2}}' > /data/.openmausbot/config.json.new
           mv /data/.openmausbot/config.json.new /data/.openmausbot/config.json
+        fi
+        if [ -s /data/.openmausbot/umbrel-browser-real-dns ]; then
+          export OMB_BROWSER_REAL_DNS="$$(cat /data/.openmausbot/umbrel-browser-real-dns)"
         fi
         umask 022
         if [ -f /data/.openmausbot/umbrel-tunnel-enabled ]; then

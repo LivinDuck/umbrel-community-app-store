@@ -3,8 +3,8 @@ id: livinduck-openmausbot
 defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.187-3"
-releaseNotes: The tile opens MausBot directly. Pair new devices with openmausbot pair in the app terminal.
+version: "0.1.187-4"
+releaseNotes: Adds opt-in DNS fallback for the built-in browser on networks using synthetic DNS. Set the resolver in /data/.openmausbot/umbrel-browser-real-dns and restart the app.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
