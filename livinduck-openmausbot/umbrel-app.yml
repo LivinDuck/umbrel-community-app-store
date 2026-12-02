@@ -3,8 +3,8 @@ id: livinduck-openmausbot
 defaultShell: server
 category: ai
 name: OpenMausBot
-version: "0.1.192"
-releaseNotes: Updates OpenMausBot to 0.1.192. Existing desktops and settings use the same data format, and the built-in browser continues to support Mihomo Fake-IP routing by default.
+version: "0.1.192-1"
+releaseNotes: Adds Dashlane to Settings → Vault in the self-hosted web app. Connect a Dashlane service device to make its linked logins available to bots on this server.
 tagline: Give your AI team private Linux desktops
 description: >-
   Run the MausBot web interface, agents and private Linux desktops on Umbrel.
