@@ -1,6 +1,6 @@
 {
-  "version": "0.15.4",
-  "commit": "2928550c1e056a53397896329dcde0ca70703620",
-  "image": "ghcr.io/getumbrel/murmur:v0.15.4@sha256:b5ab2667df239d0d0da21cb3f5fe52cd2ab0631543e754e16c8ab6b97a15456a",
-  "packageVersion": "0.15.4-patch.1"
+  "version": "0.16.1",
+  "commit": "80404fbfd58bb7c598a3c510d12ba963b003ffe1",
+  "image": "ghcr.io/getumbrel/murmur:v0.16.1@sha256:d305a620b867af916777effc403e4312ae60d98b429a3b1d8274fa5bf7124bc0",
+  "packageVersion": "0.16.1-patch.1"
 }
