@@ -1,26 +1,31 @@
 diff --git a/package-lock.json b/package-lock.json
-index 1412832..2043b06 100644
+index 1617966..c693ada 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -7,6 +7,7 @@
      "": {
        "name": "murmur",
-       "version": "0.17.0",
+       "version": "0.20.0",
 +      "hasInstallScript": true,
        "license": "MIT",
        "dependencies": {
          "@fontsource-variable/inter": "^5.3.0",
-@@ -41,50 +42,12 @@
-         "electron-builder": "26.15.3",
+@@ -44,55 +45,17 @@
          "electron-updater": "6.8.9",
          "esbuild": "0.28.2",
+         "jsqr": "^1.4.0",
 +        "patch-package": "^8.0.1",
          "tailwindcss": "^4.3.3",
          "typescript": "^7.0.2",
          "vite": "^8.3.4",
 -        "vitest": "^5.0.4"
--      }
--    },
++        "vitest": "^5.0.4",
++        "ws": "^8.22.1"
+       },
+       "optionalDependencies": {
+         "@number0/iroh": "1.2.0"
+       }
+     },
 -    "node_modules/@babel/helper-string-parser": {
 -      "version": "7.29.7",
 -      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.29.7.tgz",
@@ -59,12 +64,85 @@ index 1412832..2043b06 100644
 -      },
 -      "engines": {
 -        "node": ">=6.9.0"
-+        "vitest": "^5.0.4",
-+        "ws": "^8.22.1"
+-      }
+-    },
+     "node_modules/@electron-internal/extract-zip": {
+       "version": "1.0.5",
+       "resolved": "https://registry.npmjs.org/@electron-internal/extract-zip/-/extract-zip-1.0.5.tgz",
+@@ -2381,6 +2344,72 @@
+         "node": ">=14.0.0"
        }
      },
-     "node_modules/@electron-internal/extract-zip": {
-@@ -2837,6 +2800,13 @@
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core": {
++      "version": "1.11.1",
++      "dev": true,
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@emnapi/wasi-threads": "1.2.2",
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime": {
++      "version": "1.11.1",
++      "dev": true,
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads": {
++      "version": "1.2.2",
++      "dev": true,
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime": {
++      "version": "1.1.4",
++      "dev": true,
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@tybys/wasm-util": "^0.10.1"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      },
++      "peerDependencies": {
++        "@emnapi/core": "^1.7.1",
++        "@emnapi/runtime": "^1.7.1"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util": {
++      "version": "0.10.2",
++      "dev": true,
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib": {
++      "version": "2.8.1",
++      "dev": true,
++      "inBundle": true,
++      "license": "0BSD",
++      "optional": true
++    },
+     "node_modules/@tailwindcss/oxide-win32-arm64-msvc": {
+       "version": "4.3.3",
+       "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-win32-arm64-msvc/-/oxide-win32-arm64-msvc-4.3.3.tgz",
+@@ -3042,6 +3071,13 @@
          "node": ">=10.0.0"
        }
      },
@@ -75,10 +153,10 @@ index 1412832..2043b06 100644
 +      "dev": true,
 +      "license": "BSD-2-Clause"
 +    },
-     "node_modules/abbrev": {
-       "version": "4.0.0",
-       "resolved": "https://registry.npmjs.org/abbrev/-/abbrev-4.0.0.tgz",
-@@ -3148,18 +3118,6 @@
+     "node_modules/@zxing/library": {
+       "version": "0.21.3",
+       "resolved": "https://registry.npmjs.org/@zxing/library/-/library-0.21.3.tgz",
+@@ -3391,18 +3427,6 @@
        "dev": true,
        "license": "MIT"
      },
@@ -97,7 +175,7 @@ index 1412832..2043b06 100644
      "node_modules/bail": {
        "version": "2.0.2",
        "resolved": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
-@@ -3230,6 +3188,19 @@
+@@ -3473,6 +3497,19 @@
          "node": "20 || >=22"
        }
      },
@@ -117,7 +195,7 @@ index 1412832..2043b06 100644
      "node_modules/buffer-from": {
        "version": "1.1.2",
        "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
-@@ -3316,6 +3287,25 @@
+@@ -3573,6 +3610,25 @@
          "node": ">=8"
        }
      },
@@ -143,7 +221,7 @@ index 1412832..2043b06 100644
      "node_modules/call-bind-apply-helpers": {
        "version": "1.0.2",
        "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
-@@ -3330,6 +3320,23 @@
+@@ -3587,6 +3643,23 @@
          "node": ">= 0.4"
        }
      },
@@ -167,7 +245,7 @@ index 1412832..2043b06 100644
      "node_modules/ccount": {
        "version": "2.0.1",
        "resolved": "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz",
-@@ -3683,7 +3690,6 @@
+@@ -3940,7 +4013,6 @@
        "integrity": "sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==",
        "dev": true,
        "license": "MIT",
@@ -175,7 +253,7 @@ index 1412832..2043b06 100644
        "dependencies": {
          "es-define-property": "^1.0.0",
          "es-errors": "^1.3.0",
-@@ -4395,6 +4401,29 @@
+@@ -4680,6 +4752,29 @@
          "node": ">=10"
        }
      },
@@ -203,9 +281,9 @@ index 1412832..2043b06 100644
 +      }
 +    },
      "node_modules/form-data": {
-       "version": "4.0.6",
-       "resolved": "https://registry.npmjs.org/form-data/-/form-data-4.0.6.tgz",
-@@ -4708,7 +4737,6 @@
+       "version": "4.0.7",
+       "resolved": "https://registry.npmjs.org/form-data/-/form-data-4.0.7.tgz",
+@@ -4993,7 +5088,6 @@
        "integrity": "sha512-55JNKuIW+vq4Ke1BjOTjM2YctQIvCT7GFzHwmfZPGo5wnrgkid0YQtnAleFSqumZm4az3n2BS+erby5ipJdgrg==",
        "dev": true,
        "license": "MIT",
@@ -213,7 +291,7 @@ index 1412832..2043b06 100644
        "dependencies": {
          "es-define-property": "^1.0.0"
        },
-@@ -5071,6 +5099,22 @@
+@@ -5356,6 +5450,22 @@
          "url": "https://github.com/sponsors/wooorm"
        }
      },
@@ -236,7 +314,7 @@ index 1412832..2043b06 100644
      "node_modules/is-fullwidth-code-point": {
        "version": "3.0.0",
        "resolved": "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz",
-@@ -5091,6 +5135,16 @@
+@@ -5376,6 +5486,16 @@
          "url": "https://github.com/sponsors/wooorm"
        }
      },
@@ -253,7 +331,7 @@ index 1412832..2043b06 100644
      "node_modules/is-plain-obj": {
        "version": "4.1.0",
        "resolved": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz",
-@@ -5103,6 +5157,19 @@
+@@ -5388,6 +5508,19 @@
          "url": "https://github.com/sponsors/sindresorhus"
        }
      },
@@ -273,7 +351,7 @@ index 1412832..2043b06 100644
      "node_modules/isarray": {
        "version": "1.0.0",
        "resolved": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
-@@ -5198,6 +5265,33 @@
+@@ -5483,6 +5616,33 @@
        "dev": true,
        "license": "MIT"
      },
@@ -307,7 +385,7 @@ index 1412832..2043b06 100644
      "node_modules/json-stringify-safe": {
        "version": "5.0.1",
        "resolved": "https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz",
-@@ -5232,6 +5326,16 @@
+@@ -5517,6 +5677,16 @@
          "graceful-fs": "^4.1.6"
        }
      },
@@ -321,10 +399,10 @@ index 1412832..2043b06 100644
 +        "url": "https://github.com/sponsors/ljharb"
 +      }
 +    },
-     "node_modules/keyv": {
-       "version": "4.5.4",
-       "resolved": "https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz",
-@@ -5242,6 +5346,16 @@
+     "node_modules/jsqr": {
+       "version": "1.4.0",
+       "resolved": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
+@@ -5534,6 +5704,16 @@
          "json-buffer": "3.0.1"
        }
      },
@@ -341,7 +419,7 @@ index 1412832..2043b06 100644
      "node_modules/lazy-val": {
        "version": "1.0.5",
        "resolved": "https://registry.npmjs.org/lazy-val/-/lazy-val-1.0.5.tgz",
-@@ -6506,6 +6620,33 @@
+@@ -6798,6 +6978,33 @@
        ],
        "license": "MIT"
      },
@@ -375,7 +453,7 @@ index 1412832..2043b06 100644
      "node_modules/mime": {
        "version": "2.6.0",
        "resolved": "https://registry.npmjs.org/mime/-/mime-2.6.0.tgz",
-@@ -6813,7 +6954,6 @@
+@@ -7105,7 +7312,6 @@
        "integrity": "sha512-NuAESUOUMrlIXOfHKzD6bpPu3tYt3xvjNdRIQ+FeT0lNb4K8WR70CaDxhuNguS2XG+GjkyMwOzsN5ZktImfhLA==",
        "dev": true,
        "license": "MIT",
@@ -383,7 +461,7 @@ index 1412832..2043b06 100644
        "engines": {
          "node": ">= 0.4"
        }
-@@ -6859,6 +6999,23 @@
+@@ -7151,6 +7357,23 @@
          "regex-recursion": "^6.0.2"
        }
      },
@@ -407,7 +485,7 @@ index 1412832..2043b06 100644
      "node_modules/p-cancelable": {
        "version": "2.1.1",
        "resolved": "https://registry.npmjs.org/p-cancelable/-/p-cancelable-2.1.1.tgz",
-@@ -6922,6 +7079,52 @@
+@@ -7214,6 +7437,52 @@
          "url": "https://github.com/inikulin/parse5?sponsor=1"
        }
      },
@@ -460,7 +538,7 @@ index 1412832..2043b06 100644
      "node_modules/path-is-absolute": {
        "version": "1.0.1",
        "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
-@@ -7690,6 +7893,24 @@
+@@ -7991,6 +8260,24 @@
          "url": "https://github.com/sponsors/sindresorhus"
        }
      },
@@ -485,7 +563,7 @@ index 1412832..2043b06 100644
      "node_modules/shebang-command": {
        "version": "2.0.0",
        "resolved": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
-@@ -7752,6 +7973,16 @@
+@@ -8053,6 +8340,16 @@
          "node": ">=10"
        }
      },
@@ -502,7 +580,7 @@ index 1412832..2043b06 100644
      "node_modules/sonner": {
        "version": "2.0.8",
        "resolved": "https://registry.npmjs.org/sonner/-/sonner-2.0.8.tgz",
-@@ -8125,6 +8356,19 @@
+@@ -8426,6 +8723,19 @@
          "tmp": "^0.2.0"
        }
      },
@@ -522,14 +600,14 @@ index 1412832..2043b06 100644
      "node_modules/trim-lines": {
        "version": "3.0.1",
        "resolved": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz",
-@@ -9006,6 +9250,28 @@
+@@ -9317,6 +9627,28 @@
        "dev": true,
        "license": "ISC"
      },
 +    "node_modules/ws": {
-+      "version": "8.22.1",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.1.tgz",
-+      "integrity": "sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==",
++      "version": "8.23.2",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.2.tgz",
++      "integrity": "sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==",
 +      "dev": true,
 +      "license": "MIT",
 +      "engines": {
@@ -551,7 +629,7 @@ index 1412832..2043b06 100644
      "node_modules/xmlbuilder": {
        "version": "15.1.1",
        "resolved": "https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-15.1.1.tgz",
-@@ -9033,6 +9299,22 @@
+@@ -9344,6 +9676,22 @@
        "dev": true,
        "license": "ISC"
      },
@@ -575,29 +653,26 @@ index 1412832..2043b06 100644
        "version": "17.7.3",
        "resolved": "https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz",
 diff --git a/package.json b/package.json
-index 123bc37..8cd69bf 100644
+index f2b5204..e6d3ea4 100644
 --- a/package.json
 +++ b/package.json
-@@ -16,7 +16,8 @@
-     "desktop:dev": "node desktop/scripts/dev.ts",
-     "desktop:build": "npm run build && node desktop/scripts/build.ts",
+@@ -22,7 +22,8 @@
      "desktop:dist": "npm run desktop:build && node desktop/scripts/dist.ts",
--    "desktop:icons": "node desktop/scripts/icons.ts"
-+    "desktop:icons": "node desktop/scripts/icons.ts",
+     "desktop:icons": "node desktop/scripts/icons.ts",
+     "ios:shell": "vite build --config vite.native.config.ts",
+-    "android:shell": "vite build --config vite.native.config.ts --outDir android/app/src/main/assets/shell"
++    "android:shell": "vite build --config vite.native.config.ts --outDir android/app/src/main/assets/shell",
 +    "postinstall": "patch-package"
    },
    "dependencies": {
      "@fontsource-variable/inter": "^5.3.0",
-@@ -51,10 +52,12 @@
-     "electron-builder": "26.15.3",
-     "electron-updater": "6.8.9",
-     "esbuild": "0.28.2",
-+    "patch-package": "^8.0.1",
+@@ -63,7 +64,9 @@
      "tailwindcss": "^4.3.3",
      "typescript": "^7.0.2",
      "vite": "^8.3.4",
 -    "vitest": "^5.0.4"
 +    "vitest": "^5.0.4",
++    "patch-package": "^8.0.1",
 +    "ws": "^8.22.1"
    },
    "build": {
@@ -792,20 +867,20 @@ index 0000000..15d55aa
 +
 + /*
 diff --git a/src/features/screen/live-view.tsx b/src/features/screen/live-view.tsx
-index 25e635a..a65aa92 100644
+index fedc9db..12895eb 100644
 --- a/src/features/screen/live-view.tsx
 +++ b/src/features/screen/live-view.tsx
-@@ -1,7 +1,8 @@
- import './screen.css'
+@@ -2,7 +2,8 @@ import './screen.css'
  import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+ import { flushSync } from 'react-dom'
+ import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 -import RFB from '@novnc/novnc'
 +import type RFB from '@novnc/novnc'
 +import { loadRfb } from './load-rfb'
  import { toast } from 'sonner'
  import { cn } from '@/lib/cn'
  import { useFinePointer } from '@/lib/use-media'
- import { CHROME, PAGE, handBack, sizeOf, takeOver, useControl, useScreen, watch } from '@/state/screen'
-@@ -57,7 +58,7 @@ const holding = new Map<string, { rfb: RFB; size: Size }>()
+@@ -65,7 +66,7 @@ const holding = new Map<string, { rfb: RFB; size: Size }>()
 
  const shapedLike = (rfb: RFB, size: Size) => rfb._fbWidth === size.w && rfb._fbHeight === size.h
  const reshape = (rfb: RFB, size: Size) =>
@@ -814,15 +889,15 @@ index 25e635a..a65aa92 100644
 
  /**
   * Hands the agent its browser back, the way it had it: a phone in control
-@@ -131,6 +132,7 @@ export const LiveView = forwardRef<
-   const stage = useRef<HTMLDivElement>(null)
-   const typing = useRef<HTMLInputElement>(null)
-   const [box, setBox] = useState<Size>({ w: 0, h: 0 })
+@@ -213,6 +214,7 @@ export const LiveView = forwardRef<
+     screen: { w: 0, h: 0 },
+     side: { left: 0, right: 0, top: 0, lead: 0 },
+   })
 +  const [loadError, setLoadError] = useState<string | null>(null)
    const [rfb, setRfb] = useState<RFB | null>(null)
    const [fb, setFb] = useState<Size | null>(null)
    const yoursNow = useRef(yours)
-@@ -147,6 +149,7 @@ export const LiveView = forwardRef<
+@@ -278,6 +280,7 @@ export const LiveView = forwardRef<
    // One connection while the screen is on, made again whenever it drops.
    useEffect(() => {
      if (!running) return
@@ -830,7 +905,7 @@ index 25e635a..a65aa92 100644
      let alive = true
      let current: RFB | undefined
      let timer: ReturnType<typeof setTimeout> | undefined
-@@ -155,6 +158,15 @@ export const LiveView = forwardRef<
+@@ -286,6 +289,15 @@ export const LiveView = forwardRef<
        if (alive) timer = setTimeout(connect, Math.min(8000, 500 * 2 ** attempt++))
      }
      const connect = async () => {
@@ -846,7 +921,7 @@ index 25e635a..a65aa92 100644
        let url: string
        try {
          url = await watch(profile)
-@@ -162,7 +174,7 @@ export const LiveView = forwardRef<
+@@ -293,7 +305,7 @@ export const LiveView = forwardRef<
          return again()
        }
        if (!alive || !stage.current) return
@@ -855,14 +930,14 @@ index 25e635a..a65aa92 100644
        current = r
        r.scaleViewport = true
        r.resizeSession = false
-@@ -308,6 +320,7 @@ export const LiveView = forwardRef<
+@@ -512,6 +524,7 @@ export const LiveView = forwardRef<
            <div className="absolute inset-0 animate-fade">
              {still && <Still src={still} size={agentSize} className="h-full w-full" />}
              {screen && !running && off}
 +            {loadError && <p role="alert" className="p-4 text-footnote text-ink-2">{loadError}</p>}
            </div>
          )}
-       </div>
+       </motion.div>
 diff --git a/src/features/screen/load-rfb.test.ts b/src/features/screen/load-rfb.test.ts
 new file mode 100644
 index 0000000..041bcfe
