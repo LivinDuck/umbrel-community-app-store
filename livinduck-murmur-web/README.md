@@ -1,11 +1,11 @@
 # Murmur Web
 
-Murmur **0.17.0** (package **0.17.0-patch.1**), using a custom multi-architecture image layered over the pinned upstream image, with only
+Murmur **0.20.0** (package **0.20.0-patch.1**), using a custom multi-architecture image layered over the pinned upstream image, with only
 the web service and Umbrel login proxy. No bundled Hermes container is installed.
 
 ## Fresh installation
 
-1. Install and configure **Hermes Agent** (0.21.4 or newer) from Umbrel's official store.
+1. Install and configure **Hermes Agent** with a compatible external dashboard from Umbrel's official store.
 2. Install **Murmur Web** from the LivinDuck community store.
 3. Open Murmur Web, choose your Hermes server, and enter its credentials if requested.
 
@@ -48,18 +48,23 @@ start it, or show instructions when the connected container cannot do so.
 
 ## Data and updates
 
-Murmur 0.17.0 improves cards for Umbrel photos, albums, files, apps and system
-operations, including umbrelOS 2.1 result formats. Links open the Umbrel belonging
-to the connected agent, including remote Hermes connections. These features
-require an Umbrel integration configured in Hermes; this package does not grant
-new NAS permissions or configure that integration. Existing settings and data
-paths are unchanged.
+Murmur 0.20.0 adds Hermes 1.0 gateway compatibility and improves reconnects,
+chat, routines and notifications across agent restarts. Optional native device
+linking remains off until you enable it; this update does not pair any devices.
+
+The newer Hermes Webapp on port 9120 uses an app key supplied by the official
+Umbrel integration. This custom package does not inject that key or migrate
+saved servers to that endpoint. Keep using a compatible external dashboard with
+password/token authentication (the local suggestion remains port 18789).
+Updating Murmur alone does not configure or update Hermes Agent.
 
 - Murmur settings persist in `data/murmur`, mounted at `/data`.
 - Saved browser previews use `browser-frames/` (capped at 100 MB); deferred
   questions use `ask-again.json` inside that same persisted directory.
 - The `made/` directory caches each server's generated-file index with private
   permissions. Actual generated files remain on the Hermes host.
+- Optional device-linking settings use `anywhere.json`; app availability uses
+  `stores.json`, both under the existing persisted directory.
 - Agents, conversations, model configuration and API keys stay in **Hermes Agent**.
 - Removing Murmur Web does not remove the separate Hermes Agent app's data.
 - Removing the official Murmur app deletes its own bundled Hermes data; it does
@@ -74,7 +79,8 @@ The package linter checks Compose wiring, public image availability, and AMD64 /
 ARM64 support. The Murmur-specific CI test runs the pinned image on both
 architectures with a disposable Hermes API fixture. It checks the web UI,
 absence of built-in Hermes, server selection, token and password authentication,
-removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1 and 0.16.1-patch.1 images,
+removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1 and 0.17.0-patch.1 images,
+the native device-linking library with remote access left off,
 cross-origin rejection, writable settings and persistence across restart and
 container recreation. The fixture is not a full Hermes Agent installation.
 
@@ -82,7 +88,7 @@ Real Umbrel installation, its login proxy, live agent chat and browser interacti
 are not covered by that disposable test. No NAS installation is performed when
 publishing this package.
 
-Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.17.0/docs/STANDALONE.md
+Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.20.0/docs/STANDALONE.md
 
 ## Custom icon
 
@@ -94,7 +100,7 @@ for the underlying artwork.
 
 ## Android HTTPS decoder fix
 
-Package 0.17.0-patch.1 includes a frontend-only patch for noVNC H.264 detection
+Package 0.20.0-patch.1 includes a frontend-only patch for noVNC H.264 detection
 that can hang on affected Android Chrome devices. The live viewer is loaded on
 request, and a stalled decoder probe times out after two seconds and falls back
 to other RFB encodings. Successful H.264 detection remains enabled.

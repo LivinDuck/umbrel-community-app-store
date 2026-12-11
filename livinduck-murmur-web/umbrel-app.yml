@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.17.0-patch.1"
+version: "0.20.0-patch.1"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires the separate
@@ -26,14 +26,15 @@ description: >-
   Murmur app's bundled Hermes. Additional remote Hermes servers can be added in
   Settings. Saved connections and their credentials can be edited there.
 releaseNotes: >-
-  Updates Murmur to 0.17.0. Umbrel photos, albums, files, apps and system
-  operations have richer cards, with support for umbrelOS 2.1 results. Card
-  links now open the Umbrel belonging to the connected agent, including when
-  Hermes is reached remotely. Agent steps use clearer descriptions.
+  Updates Murmur to 0.20.0 with Hermes 1.0 gateway compatibility, improved
+  reconnects, chats, routines and notifications, and optional native device
+  linking. Remote access stays off until you enable and configure it.
 
 
-  Umbrel features require a configured Hermes integration. Saved settings and
-  connections remain in place; this update grants no new NAS permissions.
+  Keeps existing external password/token connections. The newer Hermes Webapp
+  on port 9120 needs an app key from the official integration; this package
+  does not inject it or migrate saved servers there. The existing port 18789
+  suggestion remains. This update does not configure or update Hermes Agent.
 
 
   Retains the Android HTTPS decoder fix: stalled H.264 checks cannot block
@@ -42,7 +43,7 @@ releaseNotes: >-
   are preserved. No Hermes container is bundled or updated.
 
 
-  Upstream changes: https://github.com/getumbrel/murmur/releases/tag/v0.17.0
+  Upstream changes: https://github.com/getumbrel/murmur/releases/tag/v0.20.0
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:
