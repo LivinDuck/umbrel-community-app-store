@@ -65,7 +65,7 @@ def main(auth, upgrade=False):
     assert not any(key.startswith('MURMUR_BUILTIN_HERMES_') for key in web['environment'])
     assert 'HERMES_URL' not in web['environment']
     assert not {'MURMUR_HERMES_KEY', 'MURMUR_HERMES_KEY_URL'} & web['environment'].keys()
-    # Keep disposable tests offline from the optional app-store polling service.
+    # Suppress polling in the 0.20 upgrade fixture; 0.21 ignores this retired setting.
     web['environment']['MURMUR_APP_STORES'] = 'none'
     target_image = web['image']
     if upgrade:
@@ -187,7 +187,7 @@ def main(auth, upgrade=False):
             assert int(mode) == 0o600
 
             previous_push_key = None
-            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-')):
+            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-', ':0.20.0-patch.1-')):
                 previous_push_key = json.loads(request('/murmur/notifications')[1])['key']
 
             if upgrade:
@@ -307,6 +307,7 @@ if __name__ == '__main__':
         'ghcr.io/livinduck/murmur-web:0.15.4-patch.1-b1c2a267a4324798bfa55b41eb298fdfc59b4264@sha256:9211d5d843941c33d5e52d8da6c68cb408cab6ff1bb76487089087f73be8f1b9',
         'ghcr.io/livinduck/murmur-web:0.16.1-patch.1-6f77d1dacbc167c5920a7b2a2867d8c7b2a1a8d4@sha256:bf3a18fe5b4840917ac1836312e95883595ed3ba350316f50ef8ce06d7269226',
         'ghcr.io/livinduck/murmur-web:0.17.0-patch.1-6e96d2d9c89e7cd332aafa981a4a06be5e51a0a6@sha256:383882d552881c5d8b34229640c6e282069b570512cde1dae32c3ff71797d9c4',
+        'ghcr.io/livinduck/murmur-web:0.20.0-patch.1-6f18eab4022c3724a10e3f8989286e60397c7820@sha256:7a9c18b5bf13c40edf675878d0ef046a01d77b26c63d44ff22f69e7dc9ea722a',
     ):
         for auth in ('token', 'password'):
             main(auth, upgrade=upgrade)

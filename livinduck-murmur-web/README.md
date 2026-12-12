@@ -1,6 +1,6 @@
 # Murmur Web
 
-Murmur **0.20.0** (package **0.20.0-patch.1**), using a custom multi-architecture image layered over the pinned upstream image, with only
+Murmur **0.21.0** (package **0.21.0-patch.1**), using a custom multi-architecture image layered over the pinned upstream image, with only
 the web service and Umbrel login proxy. No bundled Hermes container is installed.
 
 ## Fresh installation
@@ -48,9 +48,10 @@ start it, or show instructions when the connected container cannot do so.
 
 ## Data and updates
 
-Murmur 0.20.0 adds Hermes 1.0 gateway compatibility and improves reconnects,
-chat, routines and notifications across agent restarts. Optional native device
-linking remains off until you enable it; this update does not pair any devices.
+Murmur 0.21.0 renders diagrams in replies, corrects names and colours for agents
+from other Hermes servers in group chats, and stops completed helpers appearing
+busy. Device links are now offered directly without background app-store polling.
+Remote access remains off until you enable it; this update does not pair devices.
 
 The newer Hermes Webapp on port 9120 uses an app key supplied by the official
 Umbrel integration. This custom package does not inject that key or migrate
@@ -63,8 +64,9 @@ Updating Murmur alone does not configure or update Hermes Agent.
   questions use `ask-again.json` inside that same persisted directory.
 - The `made/` directory caches each server's generated-file index with private
   permissions. Actual generated files remain on the Hermes host.
-- Optional device-linking settings use `anywhere.json`; app availability uses
-  `stores.json`, both under the existing persisted directory.
+- Optional device-linking settings use `anywhere.json` in the existing persisted
+  directory. The old `stores.json` availability cache is no longer used; it does
+  not need to be deleted during an update.
 - Agents, conversations, model configuration and API keys stay in **Hermes Agent**.
 - Removing Murmur Web does not remove the separate Hermes Agent app's data.
 - Removing the official Murmur app deletes its own bundled Hermes data; it does
@@ -79,7 +81,7 @@ The package linter checks Compose wiring, public image availability, and AMD64 /
 ARM64 support. The Murmur-specific CI test runs the pinned image on both
 architectures with a disposable Hermes API fixture. It checks the web UI,
 absence of built-in Hermes, server selection, token and password authentication,
-removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1 and 0.17.0-patch.1 images,
+removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1 and 0.20.0-patch.1 images,
 the native device-linking library with remote access left off,
 cross-origin rejection, writable settings and persistence across restart and
 container recreation. The fixture is not a full Hermes Agent installation.
@@ -88,7 +90,7 @@ Real Umbrel installation, its login proxy, live agent chat and browser interacti
 are not covered by that disposable test. No NAS installation is performed when
 publishing this package.
 
-Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.20.0/docs/STANDALONE.md
+Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.21.0/docs/STANDALONE.md
 
 ## Custom icon
 
@@ -100,7 +102,7 @@ for the underlying artwork.
 
 ## Android HTTPS decoder fix
 
-Package 0.20.0-patch.1 includes a frontend-only patch for noVNC H.264 detection
+Package 0.21.0-patch.1 includes a frontend-only patch for noVNC H.264 detection
 that can hang on affected Android Chrome devices. The live viewer is loaded on
 request, and a stalled decoder probe times out after two seconds and falls back
 to other RFB encodings. Successful H.264 detection remains enabled.
