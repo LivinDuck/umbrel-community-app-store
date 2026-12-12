@@ -1,16 +1,16 @@
 diff --git a/package-lock.json b/package-lock.json
-index 1617966..c693ada 100644
+index 22e7698..221bf3d 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -7,6 +7,7 @@
      "": {
        "name": "murmur",
-       "version": "0.20.0",
+       "version": "0.21.0",
 +      "hasInstallScript": true,
        "license": "MIT",
        "dependencies": {
          "@fontsource-variable/inter": "^5.3.0",
-@@ -44,55 +45,17 @@
+@@ -46,55 +47,17 @@
          "electron-updater": "6.8.9",
          "esbuild": "0.28.2",
          "jsqr": "^1.4.0",
@@ -69,7 +69,7 @@ index 1617966..c693ada 100644
      "node_modules/@electron-internal/extract-zip": {
        "version": "1.0.5",
        "resolved": "https://registry.npmjs.org/@electron-internal/extract-zip/-/extract-zip-1.0.5.tgz",
-@@ -2381,6 +2344,72 @@
+@@ -2383,6 +2346,72 @@
          "node": ">=14.0.0"
        }
      },
@@ -142,7 +142,7 @@ index 1617966..c693ada 100644
      "node_modules/@tailwindcss/oxide-win32-arm64-msvc": {
        "version": "4.3.3",
        "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-win32-arm64-msvc/-/oxide-win32-arm64-msvc-4.3.3.tgz",
-@@ -3042,6 +3071,13 @@
+@@ -3051,6 +3080,13 @@
          "node": ">=10.0.0"
        }
      },
@@ -156,7 +156,7 @@ index 1617966..c693ada 100644
      "node_modules/@zxing/library": {
        "version": "0.21.3",
        "resolved": "https://registry.npmjs.org/@zxing/library/-/library-0.21.3.tgz",
-@@ -3391,18 +3427,6 @@
+@@ -3400,18 +3436,6 @@
        "dev": true,
        "license": "MIT"
      },
@@ -175,7 +175,7 @@ index 1617966..c693ada 100644
      "node_modules/bail": {
        "version": "2.0.2",
        "resolved": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
-@@ -3473,6 +3497,19 @@
+@@ -3482,6 +3506,19 @@
          "node": "20 || >=22"
        }
      },
@@ -195,7 +195,7 @@ index 1617966..c693ada 100644
      "node_modules/buffer-from": {
        "version": "1.1.2",
        "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
-@@ -3573,6 +3610,25 @@
+@@ -3582,6 +3619,25 @@
          "node": ">=8"
        }
      },
@@ -221,7 +221,7 @@ index 1617966..c693ada 100644
      "node_modules/call-bind-apply-helpers": {
        "version": "1.0.2",
        "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
-@@ -3587,6 +3643,23 @@
+@@ -3596,6 +3652,23 @@
          "node": ">= 0.4"
        }
      },
@@ -245,7 +245,7 @@ index 1617966..c693ada 100644
      "node_modules/ccount": {
        "version": "2.0.1",
        "resolved": "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz",
-@@ -3940,7 +4013,6 @@
+@@ -3949,7 +4022,6 @@
        "integrity": "sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==",
        "dev": true,
        "license": "MIT",
@@ -253,7 +253,7 @@ index 1617966..c693ada 100644
        "dependencies": {
          "es-define-property": "^1.0.0",
          "es-errors": "^1.3.0",
-@@ -4680,6 +4752,29 @@
+@@ -4698,6 +4770,29 @@
          "node": ">=10"
        }
      },
@@ -283,7 +283,7 @@ index 1617966..c693ada 100644
      "node_modules/form-data": {
        "version": "4.0.7",
        "resolved": "https://registry.npmjs.org/form-data/-/form-data-4.0.7.tgz",
-@@ -4993,7 +5088,6 @@
+@@ -5011,7 +5106,6 @@
        "integrity": "sha512-55JNKuIW+vq4Ke1BjOTjM2YctQIvCT7GFzHwmfZPGo5wnrgkid0YQtnAleFSqumZm4az3n2BS+erby5ipJdgrg==",
        "dev": true,
        "license": "MIT",
@@ -291,7 +291,7 @@ index 1617966..c693ada 100644
        "dependencies": {
          "es-define-property": "^1.0.0"
        },
-@@ -5356,6 +5450,22 @@
+@@ -5374,6 +5468,22 @@
          "url": "https://github.com/sponsors/wooorm"
        }
      },
@@ -314,7 +314,7 @@ index 1617966..c693ada 100644
      "node_modules/is-fullwidth-code-point": {
        "version": "3.0.0",
        "resolved": "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz",
-@@ -5376,6 +5486,16 @@
+@@ -5394,6 +5504,16 @@
          "url": "https://github.com/sponsors/wooorm"
        }
      },
@@ -331,7 +331,7 @@ index 1617966..c693ada 100644
      "node_modules/is-plain-obj": {
        "version": "4.1.0",
        "resolved": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz",
-@@ -5388,6 +5508,19 @@
+@@ -5406,6 +5526,19 @@
          "url": "https://github.com/sponsors/sindresorhus"
        }
      },
@@ -351,7 +351,7 @@ index 1617966..c693ada 100644
      "node_modules/isarray": {
        "version": "1.0.0",
        "resolved": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
-@@ -5483,6 +5616,33 @@
+@@ -5501,6 +5634,33 @@
        "dev": true,
        "license": "MIT"
      },
@@ -385,7 +385,7 @@ index 1617966..c693ada 100644
      "node_modules/json-stringify-safe": {
        "version": "5.0.1",
        "resolved": "https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz",
-@@ -5517,6 +5677,16 @@
+@@ -5535,6 +5695,16 @@
          "graceful-fs": "^4.1.6"
        }
      },
@@ -402,7 +402,7 @@ index 1617966..c693ada 100644
      "node_modules/jsqr": {
        "version": "1.4.0",
        "resolved": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
-@@ -5534,6 +5704,16 @@
+@@ -5552,6 +5722,16 @@
          "json-buffer": "3.0.1"
        }
      },
@@ -419,7 +419,7 @@ index 1617966..c693ada 100644
      "node_modules/lazy-val": {
        "version": "1.0.5",
        "resolved": "https://registry.npmjs.org/lazy-val/-/lazy-val-1.0.5.tgz",
-@@ -6798,6 +6978,33 @@
+@@ -6816,6 +6996,33 @@
        ],
        "license": "MIT"
      },
@@ -453,7 +453,7 @@ index 1617966..c693ada 100644
      "node_modules/mime": {
        "version": "2.6.0",
        "resolved": "https://registry.npmjs.org/mime/-/mime-2.6.0.tgz",
-@@ -7105,7 +7312,6 @@
+@@ -7123,7 +7330,6 @@
        "integrity": "sha512-NuAESUOUMrlIXOfHKzD6bpPu3tYt3xvjNdRIQ+FeT0lNb4K8WR70CaDxhuNguS2XG+GjkyMwOzsN5ZktImfhLA==",
        "dev": true,
        "license": "MIT",
@@ -461,7 +461,7 @@ index 1617966..c693ada 100644
        "engines": {
          "node": ">= 0.4"
        }
-@@ -7151,6 +7357,23 @@
+@@ -7169,6 +7375,23 @@
          "regex-recursion": "^6.0.2"
        }
      },
@@ -485,7 +485,7 @@ index 1617966..c693ada 100644
      "node_modules/p-cancelable": {
        "version": "2.1.1",
        "resolved": "https://registry.npmjs.org/p-cancelable/-/p-cancelable-2.1.1.tgz",
-@@ -7214,6 +7437,52 @@
+@@ -7232,6 +7455,52 @@
          "url": "https://github.com/inikulin/parse5?sponsor=1"
        }
      },
@@ -538,7 +538,7 @@ index 1617966..c693ada 100644
      "node_modules/path-is-absolute": {
        "version": "1.0.1",
        "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
-@@ -7991,6 +8260,24 @@
+@@ -8018,6 +8287,24 @@
          "url": "https://github.com/sponsors/sindresorhus"
        }
      },
@@ -563,7 +563,7 @@ index 1617966..c693ada 100644
      "node_modules/shebang-command": {
        "version": "2.0.0",
        "resolved": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
-@@ -8053,6 +8340,16 @@
+@@ -8080,6 +8367,16 @@
          "node": ">=10"
        }
      },
@@ -580,7 +580,7 @@ index 1617966..c693ada 100644
      "node_modules/sonner": {
        "version": "2.0.8",
        "resolved": "https://registry.npmjs.org/sonner/-/sonner-2.0.8.tgz",
-@@ -8426,6 +8723,19 @@
+@@ -8453,6 +8750,19 @@
          "tmp": "^0.2.0"
        }
      },
@@ -600,7 +600,7 @@ index 1617966..c693ada 100644
      "node_modules/trim-lines": {
        "version": "3.0.1",
        "resolved": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz",
-@@ -9317,6 +9627,28 @@
+@@ -9344,6 +9654,28 @@
        "dev": true,
        "license": "ISC"
      },
@@ -629,7 +629,7 @@ index 1617966..c693ada 100644
      "node_modules/xmlbuilder": {
        "version": "15.1.1",
        "resolved": "https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-15.1.1.tgz",
-@@ -9344,6 +9676,22 @@
+@@ -9371,6 +9703,22 @@
        "dev": true,
        "license": "ISC"
      },
@@ -653,7 +653,7 @@ index 1617966..c693ada 100644
        "version": "17.7.3",
        "resolved": "https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz",
 diff --git a/package.json b/package.json
-index f2b5204..e6d3ea4 100644
+index 476b578..eff00aa 100644
 --- a/package.json
 +++ b/package.json
 @@ -22,7 +22,8 @@
@@ -666,7 +666,7 @@ index f2b5204..e6d3ea4 100644
    },
    "dependencies": {
      "@fontsource-variable/inter": "^5.3.0",
-@@ -63,7 +64,9 @@
+@@ -65,7 +66,9 @@
      "tailwindcss": "^4.3.3",
      "typescript": "^7.0.2",
      "vite": "^8.3.4",
