@@ -28,7 +28,7 @@ http.createServer(async (req, res) => {
   }
   res.setHeader('Content-Type', 'application/json');
   if (path === '/api/status') return res.end(JSON.stringify({
-    version: '2026.9.24', auth_required: gated, install_id: 'murmur-ci-fixture'
+    version: '0.22.7', auth_required: gated, install_id: 'murmur-ci-fixture'
   }));
   if (path === '/api/auth/providers') return res.end('{"providers":[{"name":"basic","supports_password":true}]}');
   if (path === '/auth/password-login') {
@@ -187,7 +187,7 @@ def main(auth, upgrade=False):
             assert int(mode) == 0o600
 
             previous_push_key = None
-            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-', ':0.20.0-patch.1-')):
+            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-', ':0.20.0-patch.1-', ':0.21.0-patch.1-')):
                 previous_push_key = json.loads(request('/murmur/notifications')[1])['key']
 
             if upgrade:
@@ -202,6 +202,8 @@ def main(auth, upgrade=False):
                 setup = json.loads(request('/murmur/setup')[1])
                 assert setup['decided'] and setup['builtin'] is None
                 assert request('/hermes/api/sessions')[0] == 200
+
+            assert ready()['hermesVersion'] == '0.22.7'
 
             # Load the platform-specific native library without enabling a relay
             # or pairing devices. Cross-origin requests cannot turn it on.
@@ -290,7 +292,7 @@ def main(auth, upgrade=False):
 
 
 if __name__ == '__main__':
-    for upgrade in (
+    upgrades = (
         False,
         'ghcr.io/getumbrel/murmur:v0.5.1@sha256:7a2cea6e1dc0f5a37127f367a9c278586cb1b047557a258e4082a3d78fc3b732',
         'ghcr.io/getumbrel/murmur:v0.7.0@sha256:803766f5ed8514c7d13d3c5a714d2ab7ac6a9c52d4d986ea53bf802ef458ce4d',
@@ -308,6 +310,13 @@ if __name__ == '__main__':
         'ghcr.io/livinduck/murmur-web:0.16.1-patch.1-6f77d1dacbc167c5920a7b2a2867d8c7b2a1a8d4@sha256:bf3a18fe5b4840917ac1836312e95883595ed3ba350316f50ef8ce06d7269226',
         'ghcr.io/livinduck/murmur-web:0.17.0-patch.1-6e96d2d9c89e7cd332aafa981a4a06be5e51a0a6@sha256:383882d552881c5d8b34229640c6e282069b570512cde1dae32c3ff71797d9c4',
         'ghcr.io/livinduck/murmur-web:0.20.0-patch.1-6f18eab4022c3724a10e3f8989286e60397c7820@sha256:7a9c18b5bf13c40edf675878d0ef046a01d77b26c63d44ff22f69e7dc9ea722a',
-    ):
-        for auth in ('token', 'password'):
-            main(auth, upgrade=upgrade)
+        'ghcr.io/livinduck/murmur-web:0.21.0-patch.1-9263cbf39a2fe8d6aa28fd7265adb40e57d30ea3@sha256:df8d51fa8ec873468b7ad53ca4f6af041153be8580dcdbcc27e473e4b6dd4db9',
+    )
+    # Each case has an isolated Compose project, data directory and random port.
+    # Run small batches so growing upgrade coverage fits the CI time limit.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        cases = [pool.submit(main, auth, upgrade) for upgrade in upgrades
+                 for auth in ('token', 'password')]
+        for case in cases:
+            case.result()

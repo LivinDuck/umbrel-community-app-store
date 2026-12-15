@@ -5,11 +5,13 @@ on:
     paths:
       - livinduck-murmur-web/**
       - tests/smoke_murmur.py
+      - tests/murmur_decoder.mjs
       - .github/workflows/murmur-validation.yml
   pull_request:
     paths:
       - livinduck-murmur-web/**
       - tests/smoke_murmur.py
+      - tests/murmur_decoder.mjs
       - .github/workflows/murmur-validation.yml
 permissions:
   contents: read
@@ -29,3 +31,22 @@ jobs:
       - run: python -m pip install PyYAML==6.0.2
       - name: Check web-only operation, external Hermes authentication and persistence
         run: python -u tests/smoke_murmur.py
+  decoder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise sign-in and RFB fallback in the packaged web bundle
+        run: |
+          image=$(awk '$1 == "image:" { print $2 }' livinduck-murmur-web/docker-compose.yml)
+          container=$(docker create "$image")
+          trap 'docker rm -v "$container"' EXIT
+          docker cp "$container:/app/dist" "$RUNNER_TEMP/dist"
+          cp tests/murmur_decoder.mjs "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund @playwright/test@1.64.0 ws@8.23.2
+          npx playwright install --with-deps chromium
+          node murmur_decoder.mjs dist

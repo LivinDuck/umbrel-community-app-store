@@ -1,44 +1,28 @@
-# Patched Murmur image maintenance
+# Murmur image maintenance
 
-The user authorized a custom image on 2026-11-02 to fix Android Chrome HTTPS
-startup hanging inside noVNC's H.264 probe. Store publication is authorized;
-NAS installation is **not** part of routine maintenance.
+From 0.22.0 the official image handles the Android decoder hang in the
+production Vite build. It runs the capability check asynchronously, defaults
+to other encodings while waiting, and bounds the test-frame flush. The raw
+noVNC dependency lacks this transform. Test the distributed bundle.
 
-`upstream.json` pins the stable source commit, matching public upstream image,
-and custom package version. `prepare.py <new-directory>` fetches that commit and
-applies `android-decoder.patch`. The image workflow tests it before building
-AMD64/ARM64 `ghcr.io/livinduck/murmur-web:<packageVersion>-<store commit>` images.
-`Dockerfile` layers the patched frontend over the exact upstream runtime image;
-it does not add Hermes. Verify anonymous pullability and pin the resulting
-multiarch index digest before changing the package. Tags are immutable by commit.
+For each stable release, review the standalone guide, migrations, official
+Umbrel package and image. Verify anonymous AMD64 and ARM64 pulls. Record the
+source commit, upstream image and package version in `upstream.json`.
 
-## Required behavior
+Run the decoder job in [Validate Murmur Web](../../.github/workflows/murmur-validation.yml)
+against the candidate image. Its commands also work locally with a temporary
+directory for `RUNNER_TEMP`. The test exposes the bundled RFB constructor in
+a disposable Chromium page. It checks startup, stalled configuration and
+flush, rejection, successful H.264 negotiation, decoder cleanup and raw
+framebuffer pixels. If the bundle layout changes, adapt the test hook.
+A mobile profile does not test a physical Android phone or live Hermes.
 
-- noVNC is imported only when the live viewer is needed, never before sign-in.
-- Its H.264 capability query and test-frame flush have a combined two-second
-  deadline. Timeout/rejection returns unsupported, releasing the test decoder.
-- Other RFB encodings continue working; a successful probe still enables H.264.
-- A five-second viewer loader deadline also bounds unrelated loading failures.
+If upstream regresses, adapt the last [maintained patch](https://github.com/LivinDuck/umbrel-community-app-store/blob/594b8c4190bf0d7c7928610eaf61b593fe8369d1/sources/murmur/android-decoder.patch)
+to the latest stable release, including the build-time tests. Restore it as
+`android-decoder.patch` here and set a new patch version. The image workflow
+only builds when that file exists. It runs `prepare.py`, tests the frontend
+and layers it over the pinned runtime. Verify anonymous pulls of both
+architectures before pinning the commit-tagged custom image and index digest.
 
-## Every upstream update
-
-1. Check the latest stable release and official Umbrel package, including source,
-   migration and image changes. Test whether upstream now fixes BOTH startup and
-   the viewer fallback. An upstream change or release-note claim alone is not proof.
-2. If upstream passes the regression cases, use its public digest-pinned image
-   and remove only redundant patches. Retain regression coverage for future runs.
-3. Otherwise advance to the latest stable source/image, adapt the patch, update
-   `upstream.json`, and publish a fresh custom multiarch image. Do not hold back
-   upstream updates simply to retain the existing patched version.
-4. The patch includes `test/decoder-browser.mjs`: production-page sign-in must
-   render with a hung VideoDecoder probe; noVNC must connect to a disposable VNC
-   server, omit H.264 when unsupported, and render raw pixels. Cover stalled
-   isConfigSupported, stalled flush, rejected probe and successful H.264 support.
-   The test's loopback network permission applies only to its disposable browser.
-5. Run frontend build/typecheck and unit/browser tests, then the store image lint
-   and fresh/upgrade smoke tests on both architectures for the actual image.
-   Preserve port, data, authentication choices, external Hermes and exact icon.
-
-A desktop Chromium mobile profile and a fixture are not an actual Android phone
-or live Hermes viewer test. State that limitation. Never reset data, weaken auth,
-modify the user's browser or change Hermes Agent as part of package maintenance.
+Run store lint with image checks and both architecture smoke tests. Preserve
+external authentication, data, port and icon. Publish only the store.
