@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.22.0"
+version: "0.22.1"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires a separate
@@ -27,22 +27,18 @@ description: >-
   Murmur app's bundled Hermes. Additional remote Hermes servers can be added in
   Settings. Saved connections and their credentials can be edited there.
 releaseNotes: >-
-  Check your Hermes Agent version before updating. Murmur now requires Hermes
-  0.22.7 or newer. Older servers must be updated separately before you can
-  connect. This update keeps saved connections and does not update Hermes.
+  Chats open faster when you have many agents, and typing stays responsive
+  while replies stream in. Long messages get more space, and pictures and
+  videos load without shifting the conversation. This release also includes
+  security fixes.
 
 
-  Home brings pinned chats, groups and individual conversations together.
-  Queue a message with Ask next or interrupt a reply with Change course.
-  Calls show the steps your agent takes, and you can swipe through chat media.
+  Your saved connections stay in place. Murmur Web still requires a separate
+  Hermes Agent dashboard running 0.22.7 or newer. For future updates, choose
+  Murmur Web in the LivinDuck store.
 
 
-  The official image now fixes blank screens on affected Android phones. This
-  web-only package returns to the official Murmur image and keeps the
-  external server picker and password or token sign-in.
-
-
-  https://github.com/getumbrel/murmur/releases/tag/v0.22.0
+  https://github.com/getumbrel/murmur/releases/tag/v0.22.1
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:

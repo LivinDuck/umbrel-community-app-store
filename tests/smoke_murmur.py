@@ -311,6 +311,7 @@ if __name__ == '__main__':
         'ghcr.io/livinduck/murmur-web:0.17.0-patch.1-6e96d2d9c89e7cd332aafa981a4a06be5e51a0a6@sha256:383882d552881c5d8b34229640c6e282069b570512cde1dae32c3ff71797d9c4',
         'ghcr.io/livinduck/murmur-web:0.20.0-patch.1-6f18eab4022c3724a10e3f8989286e60397c7820@sha256:7a9c18b5bf13c40edf675878d0ef046a01d77b26c63d44ff22f69e7dc9ea722a',
         'ghcr.io/livinduck/murmur-web:0.21.0-patch.1-9263cbf39a2fe8d6aa28fd7265adb40e57d30ea3@sha256:df8d51fa8ec873468b7ad53ca4f6af041153be8580dcdbcc27e473e4b6dd4db9',
+        'ghcr.io/getumbrel/murmur:v0.22.0@sha256:cc7e2000fddaf0b69d9fb5420cecbb76019d9923d348c9ac43ff74059ff97388',
     )
     # Each case has an isolated Compose project, data directory and random port.
     # Run small batches so growing upgrade coverage fits the CI time limit.
