@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.23.0"
+version: "0.24.0"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires a separate
@@ -27,9 +27,10 @@ description: >-
   Murmur app's bundled Hermes. Additional remote Hermes servers can be added in
   Settings. Saved connections and their credentials can be edited there.
 releaseNotes: >-
-  Chats now slide in consistently when you reopen them. Calls through a
-  ChatGPT plan use OpenAI's latest live voice. This release also includes
-  security fixes and interface improvements.
+  Projects let agents share notes across chats and work on several tasks
+  at once. Projects require Hermes Agent 1.0.8 or newer. This update also
+  fixes call audio on iPhone and iPad, explains when local models run out
+  of graphics memory and includes security improvements.
 
 
   Your saved connections stay in place. Murmur Web still requires a separate
@@ -37,7 +38,7 @@ releaseNotes: >-
   Murmur Web in the LivinDuck store.
 
 
-  https://github.com/getumbrel/murmur/releases/tag/v0.23.0
+  https://github.com/getumbrel/murmur/releases/tag/v0.24.0
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:
