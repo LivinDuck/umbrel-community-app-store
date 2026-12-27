@@ -19,6 +19,9 @@ APP = ROOT / 'livinduck-murmur-web'
 FIXTURE = r"""
 const http = require('node:http');
 const token = 'fixture-session-' + require('node:crypto').randomBytes(16).toString('hex');
+const { createHash, randomUUID } = require('node:crypto');
+const pending = new Map();
+const codes = new Map();
 const gated = process.env.FIXTURE_AUTH === 'password';
 http.createServer(async (req, res) => {
   const path = new URL(req.url, 'http://fixture').pathname;
@@ -31,11 +34,39 @@ http.createServer(async (req, res) => {
     version: '1.0.0', auth_required: gated, install_id: 'murmur-ci-fixture'
   }));
   if (path === '/api/auth/providers') return res.end('{"providers":[{"name":"basic","supports_password":true}]}');
+  // Murmur 0.25.1 uses native PKCE for password sign-in. Older upgrade
+  // sources still need the dashboard's cookie response below.
+  if (gated && path === '/auth/native/authorize') {
+    const challenge = new URL(req.url, 'http://fixture').searchParams.get('code_challenge');
+    if (!challenge) { res.statusCode = 400; return res.end('{}'); }
+    const id = randomUUID();
+    pending.set(id, challenge);
+    res.writeHead(302, {'Location': '/login', 'Set-Cookie': 'hermes_session_pkce=' + id + '; Path=/; HttpOnly'});
+    return res.end();
+  }
+  if (gated && path === '/auth/native/token') {
+    let raw = ''; for await (const chunk of req) raw += chunk;
+    const { code, code_verifier } = JSON.parse(raw);
+    const challenge = codes.get(code);
+    codes.delete(code);
+    if (!challenge || !code_verifier || createHash('sha256').update(code_verifier).digest('base64url') !== challenge) {
+      res.statusCode = 400; return res.end('{}');
+    }
+    return res.end(JSON.stringify({access_token: token, expires_at: Date.now() / 1000 + 900}));
+  }
   if (path === '/auth/password-login') {
     let raw = ''; for await (const chunk of req) raw += chunk;
     const body = JSON.parse(raw);
     if (body.username !== 'fixture-user' || body.password !== 'fixture-password') {
       res.statusCode = 401; return res.end('{}');
+    }
+    const id = req.headers.cookie?.match(/^hermes_session_pkce=([^;]+)$/)?.[1];
+    if (id) {
+      if (!pending.has(id)) { res.statusCode = 400; return res.end('{}'); }
+      const code = randomUUID();
+      codes.set(code, pending.get(id));
+      pending.delete(id);
+      return res.end(JSON.stringify({ok: true, next: 'http://127.0.0.1/?code=' + code}));
     }
     res.setHeader('Set-Cookie', 'hermes_session_at=' + token + '; Path=/; Max-Age=900; HttpOnly');
     return res.end('{}');
