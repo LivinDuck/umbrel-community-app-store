@@ -28,7 +28,7 @@ http.createServer(async (req, res) => {
   }
   res.setHeader('Content-Type', 'application/json');
   if (path === '/api/status') return res.end(JSON.stringify({
-    version: '0.22.7', auth_required: gated, install_id: 'murmur-ci-fixture'
+    version: '1.0.0', auth_required: gated, install_id: 'murmur-ci-fixture'
   }));
   if (path === '/api/auth/providers') return res.end('{"providers":[{"name":"basic","supports_password":true}]}');
   if (path === '/auth/password-login') {
@@ -187,7 +187,7 @@ def main(auth, upgrade=False):
             assert int(mode) == 0o600
 
             previous_push_key = None
-            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-', ':0.20.0-patch.1-', ':0.21.0-patch.1-', ':v0.22.', ':v0.23.0@')):
+            if upgrade and any(version in upgrade for version in (':v0.8.0@', ':v0.9.0@', ':v0.11.0@', ':v0.11.1@', ':0.11.1-patch.1-', ':0.13.0-patch.1-', ':0.15.0-patch.1-', ':0.15.2-patch.1-', ':0.15.3-patch.1-', ':0.15.4-patch.1-', ':0.16.1-patch.1-', ':0.17.0-patch.1-', ':0.20.0-patch.1-', ':0.21.0-patch.1-', ':v0.22.', ':v0.23.0@', ':v0.24.0@')):
                 previous_push_key = json.loads(request('/murmur/notifications')[1])['key']
 
             if upgrade:
@@ -203,7 +203,7 @@ def main(auth, upgrade=False):
                 assert setup['decided'] and setup['builtin'] is None
                 assert request('/hermes/api/sessions')[0] == 200
 
-            assert ready()['hermesVersion'] == '0.22.7'
+            assert ready()['hermesVersion'] == '1.0.0'
 
             # Load the platform-specific native library without enabling a relay
             # or pairing devices. Cross-origin requests cannot turn it on.
@@ -314,6 +314,7 @@ if __name__ == '__main__':
         'ghcr.io/getumbrel/murmur:v0.22.0@sha256:cc7e2000fddaf0b69d9fb5420cecbb76019d9923d348c9ac43ff74059ff97388',
         'ghcr.io/getumbrel/murmur:v0.22.1@sha256:07b94a2f013332f6f0f7bee95430ce5f693e0ca194fdb941fd880bf5521a66a4',
         'ghcr.io/getumbrel/murmur:v0.23.0@sha256:aa70ef7caa2df569b9c73d71ef4dbf05b53884aab506078f16532551e46e8db1',
+        'ghcr.io/getumbrel/murmur:v0.24.0@sha256:b2428fc100f5c7b6bb7eca94b0deb48aede9dfb37da1e833a8ebbbb5e25c9659',
     )
     # Each case has an isolated Compose project, data directory and random port.
     # Run small batches so growing upgrade coverage fits the CI time limit.

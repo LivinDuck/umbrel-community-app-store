@@ -4,11 +4,11 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.24.0"
+version: "0.25.1"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires a separate
-  Hermes Agent dashboard running version 0.22.7 or newer. On first open,
+  Hermes Agent dashboard running version 1.0.0 or newer. On first open,
   choose your Hermes server and enter
   its username and password if required. The local Hermes Agent is suggested.
 
@@ -27,18 +27,16 @@ description: >-
   Murmur app's bundled Hermes. Additional remote Hermes servers can be added in
   Settings. Saved connections and their credentials can be edited there.
 releaseNotes: >-
-  Projects let agents share notes across chats and work on several tasks
-  at once. Projects require Hermes Agent 1.0.8 or newer. This update also
-  fixes call audio on iPhone and iPad, explains when local models run out
-  of graphics memory and includes security improvements.
+  Before updating, make sure your separate Hermes Agent runs 1.0.0 or newer.
+  Older versions can no longer connect. Saved connections stay in place.
 
 
-  Your saved connections stay in place. Murmur Web still requires a separate
-  Hermes Agent dashboard running 0.22.7 or newer. For future updates, choose
-  Murmur Web in the LivinDuck store.
+  Murmur now hides text typed by agents in step summaries, including in older
+  chats. This update fixes password sign-in to the Hermes Webapp, improves
+  reconnection after sleep and makes browser takeover easier on phones.
 
 
-  https://github.com/getumbrel/murmur/releases/tag/v0.24.0
+  https://github.com/getumbrel/murmur/releases/tag/v0.25.1
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:

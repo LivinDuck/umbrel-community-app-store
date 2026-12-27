@@ -1,9 +1,9 @@
 # Murmur Web
 
-Murmur **0.24.0** uses the public upstream image with only the web service and
+Murmur **0.25.1** uses the public upstream image with only the web service and
 Umbrel login proxy. No bundled Hermes container is installed.
 
-**Before upgrading**, check that the external Hermes dashboard runs **0.22.7
+**Before upgrading**, check that the external Hermes dashboard runs **1.0.0
 or newer**. Older releases, including calendar versions, cannot connect. Update
 Hermes separately if necessary, then choose **Check again** in Murmur.
 
@@ -52,14 +52,16 @@ start it, or show instructions when the connected container cannot do so.
 
 ## Data and updates
 
-Murmur 0.24.0 adds Projects for shared notes and parallel chats across agents.
-**Projects require Hermes Agent 1.0.8 or newer.** This release also improves
-iPhone and iPad call audio and includes security fixes. No manual data migration is required. For updates,
+Murmur 0.25.1 requires Hermes Agent 1.0.0 or newer. Projects require
+1.0.8 or newer and proactive reminder suggestions require 1.1 or newer.
+If you use OpenAI voices, update Hermes separately for the January 6, 2027
+voice changes. No manual Murmur data migration is required. For updates,
 choose **Murmur Web** in the LivinDuck store. The upstream in-app update
 check tracks the official **Murmur** package, which bundles Hermes.
 
-The newer Hermes Webapp on port 9120 uses an app key supplied by the official
-Umbrel integration. This custom package does not inject that key or migrate
+The official integration for the Hermes Webapp on port 9120 uses an app key.
+Murmur also supports password sign-in to a Webapp configured for it.
+This custom package does not inject that key or migrate
 saved servers to that endpoint. Keep using a compatible external dashboard with
 password/token authentication (the local suggestion remains port 18789).
 Updating Murmur alone does not configure or update Hermes Agent.
@@ -86,7 +88,7 @@ The package linter checks Compose wiring, public image availability, and AMD64 /
 ARM64 support. The Murmur-specific CI test runs the pinned image on both
 architectures with a disposable Hermes API fixture. It checks the web UI,
 absence of built-in Hermes, server selection, token and password authentication,
-removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1 and 0.23.0 images,
+removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1, 0.23.0 and 0.24.0 images,
 the native device-linking library with remote access left off,
 cross-origin rejection, writable settings and persistence across restart and
 container recreation. The fixture is not a full Hermes Agent installation.
@@ -95,7 +97,7 @@ Real Umbrel installation, its login proxy, live agent chat and browser interacti
 are not covered by that disposable test. No NAS installation is performed when
 publishing this package.
 
-Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.24.0/docs/STANDALONE.md
+Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.25.1/docs/STANDALONE.md
 
 ## Custom icon
 
