@@ -1,11 +1,18 @@
 # Murmur Web
 
-Murmur **0.25.1** uses the public upstream image with only the web service and
-Umbrel login proxy. No bundled Hermes container is installed.
+Murmur Web **0.25.1-patch.1** uses the upstream 0.25.1 runtime with a
+patched web interface and the Umbrel login proxy. No bundled Hermes container is installed.
 
 **Before upgrading**, check that the external Hermes dashboard runs **1.0.0
 or newer**. Older releases, including calendar versions, cannot connect. Update
 Hermes separately if necessary, then choose **Check again** in Murmur.
+
+## Typing in the live browser
+
+Choose **Take over**, then tap the field on the remote page. In desktop mode,
+tap the keyboard icon beside **Hand back** in the top bar. On smaller screens
+the icon stays at the bottom. Tap it again to hide the keyboard. This works
+without switching out of desktop mode when you unfold your phone.
 
 ## Fresh installation
 
@@ -88,7 +95,7 @@ The package linter checks Compose wiring, public image availability, and AMD64 /
 ARM64 support. The Murmur-specific CI test runs the pinned image on both
 architectures with a disposable Hermes API fixture. It checks the web UI,
 absence of built-in Hermes, server selection, token and password authentication,
-removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1, 0.23.0 and 0.24.0 images,
+removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1, 0.23.0, 0.24.0 and 0.25.1 images,
 the native device-linking library with remote access left off,
 cross-origin rejection, writable settings and persistence across restart and
 container recreation. The fixture is not a full Hermes Agent installation.
