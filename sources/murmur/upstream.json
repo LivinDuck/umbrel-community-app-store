@@ -2,5 +2,5 @@
   "version": "0.25.1",
   "commit": "9747d9c5cb55153c0ec5809645c4a7a1c88ff1e9",
   "image": "ghcr.io/getumbrel/murmur:v0.25.1@sha256:46a680fbcb8d638df229466d8f9ae06a274c7d19d91e9323351881a572e040b9",
-  "packageVersion": "0.25.1"
+  "packageVersion": "0.25.1-patch.1"
 }

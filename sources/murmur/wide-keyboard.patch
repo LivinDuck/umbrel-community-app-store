@@ -1,0 +1,57 @@
+diff --git a/src/features/screen/viewer.tsx b/src/features/screen/viewer.tsx
+index 07d088f..b696971 100644
+--- a/src/features/screen/viewer.tsx
++++ b/src/features/screen/viewer.tsx
+@@ -135,6 +135,23 @@ function Viewer({ viewing, open }: { viewing: Viewing; open: boolean }) {
+     </Button>
+   )
+
++  // Desktop mode on a foldable can report a fine pointer without a physical keyboard.
++  const keyboardButton = (
++    <IconButton
++      label={typing ? 'Hide keyboard' : 'Keyboard'}
++      aria-pressed={typing}
++      variant="filled"
++      size={wide ? 'md' : 'lg'}
++      className={wide ? undefined : 'size-13'}
++      // An iPhone moves the focus with a tap's mouse press: its keyboard would be gone before the click, which
++      // brought it back. (It has to be the tap itself that opens it.)
++      onMouseDown={(e) => e.preventDefault()}
++      onClick={() => live.current?.keyboard()}
++    >
++      <Keyboard size={20} strokeWidth={1.75} />
++    </IconButton>
++  )
++
+   const closeButton = (
+     <Dialog.Close asChild>
+       <IconButton label={yours ? 'Hand back and close' : 'Close'} variant="filled" size="md">
+@@ -200,6 +217,7 @@ function Viewer({ viewing, open }: { viewing: Viewing; open: boolean }) {
+                   <span className="truncate">{control === 'agent' ? (sub ? `Live · ${sub}` : 'Live') : sub}</span>
+                 </p>
+               </div>
++              {wide && yours && keyboardButton}
+               {wide && action}
+               {/* Over the whole screen, its way out stands down the camera's side on an iPhone that folds; a window over the chat keeps its own. */}
+               {(wide || !yours) && (wide ? closeButton : <Rail lead>{closeButton}</Rail>)}
+@@ -286,19 +304,7 @@ function Viewer({ viewing, open }: { viewing: Viewing; open: boolean }) {
+                           and the action takes the row. */}
+                       {yours && (
+                         <Rail foot>
+-                          <IconButton
+-                            label={typing ? 'Hide keyboard' : 'Keyboard'}
+-                            aria-pressed={typing}
+-                            variant="filled"
+-                            size="lg"
+-                            className="size-13"
+-                            // An iPhone moves the focus with a tap's mouse press: its keyboard would be gone before the click, which
+-                            // brought it back. (It has to be the tap itself that opens it.)
+-                            onMouseDown={(e) => e.preventDefault()}
+-                            onClick={() => live.current?.keyboard()}
+-                          >
+-                            <Keyboard size={20} strokeWidth={1.75} />
+-                          </IconButton>
++                          {keyboardButton}
+                           <IconButton
+                             label="Paste"
+                             variant="filled"

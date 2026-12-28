@@ -1,0 +1,25 @@
+diff --git a/src/features/screen/live-view.test.ts b/src/features/screen/live-view.test.ts
+index a5b79ae..5487bd9 100644
+--- a/src/features/screen/live-view.test.ts
++++ b/src/features/screen/live-view.test.ts
+@@ -208,3 +208,20 @@ inBrowser('puts the keyboard away with a tap beside the page: on a phone held si
+   await phone.locator('[data-screen-viewer] h2').dispatchEvent('pointerdown')
+   await phone.getByRole('button', { name: 'Keyboard', exact: true }).waitFor()
+ })
++
++inBrowser('keeps the keyboard in the desktop header on an unfolded touch device', async () => {
++  await phone.addInitScript(() => {
++    const media = window.matchMedia.bind(window)
++    window.matchMedia = (query) => media(query === '(hover: hover) and (pointer: fine)' ? 'all' : query)
++  })
++  await phone.setViewportSize({ width: 1180, height: 820 })
++  await phone.goto('https://murmur.test/')
++  await expect.poll(pointer).toBe('away')
++  const header = phone.locator('[data-screen-viewer] header')
++  expect(await header.getByRole('button', { name: 'Keyboard', exact: true }).count()).toBe(1)
++  await header.getByRole('button', { name: 'Keyboard', exact: true }).tap()
++  await phone.keyboard.insertText('abc')
++  await expect.poll(typed).toBe('abc')
++  await header.getByRole('button', { name: 'Hide keyboard' }).tap()
++  await expect.poll(() => phone.evaluate(() => document.activeElement?.getAttribute('aria-label'))).not.toBe('Type into the page')
++})
