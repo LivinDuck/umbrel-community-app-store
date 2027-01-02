@@ -1,6 +1,6 @@
 # Murmur Web
 
-Murmur Web **0.26.1-patch.1** uses the upstream 0.26.1 runtime with a
+Murmur Web **0.26.2-patch.1** uses the upstream 0.26.2 runtime with a
 patched web interface and the Umbrel login proxy. No bundled Hermes container is installed.
 
 **Before upgrading**, check that the external Hermes dashboard runs **1.0.0
@@ -59,7 +59,7 @@ start it, or show instructions when the connected container cannot do so.
 
 ## Data and updates
 
-Murmur 0.26.1 requires Hermes Agent 1.0.0 or newer. Projects require
+Murmur 0.26.2 requires Hermes Agent 1.0.0 or newer. Projects require
 1.0.8 or newer and proactive reminder suggestions require 1.1 or newer.
 If you use OpenAI voices, update Hermes separately for the January 6, 2027
 voice changes. No manual Murmur data migration is required. For updates,
@@ -95,7 +95,7 @@ The package linter checks Compose wiring, public image availability, and AMD64 /
 ARM64 support. The Murmur-specific CI test runs the pinned image on both
 architectures with a disposable Hermes API fixture. It checks the web UI,
 absence of built-in Hermes, server selection, token and password authentication,
-removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1, 0.23.0, 0.24.0 and 0.26.1 images,
+removal of the old fixed connection on update, saved-connection upgrades from 0.5.1, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.11.0, 0.11.1 and the previously shipped 0.11.1-patch.1, 0.13.0-patch.1, 0.15.0-patch.1, 0.15.2-patch.1, 0.15.3-patch.1, 0.15.4-patch.1, 0.16.1-patch.1, 0.17.0-patch.1, 0.20.0-patch.1, 0.21.0-patch.1, 0.22.0, 0.22.1, 0.23.0, 0.24.0 and 0.26.2 images,
 the native device-linking library with remote access left off,
 cross-origin rejection, writable settings and persistence across restart and
 container recreation. The fixture is not a full Hermes Agent installation.
@@ -104,7 +104,7 @@ Real Umbrel installation, its login proxy, live agent chat and browser interacti
 are not covered by that disposable test. No NAS installation is performed when
 publishing this package.
 
-Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.26.1/docs/STANDALONE.md
+Upstream documentation: https://github.com/getumbrel/murmur/blob/v0.26.2/docs/STANDALONE.md
 
 ## Custom icon
 

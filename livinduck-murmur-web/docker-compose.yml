@@ -9,7 +9,7 @@ services:
       PROXY_AUTH_WHITELIST: "/manifest.webmanifest,/favicon.svg,/icon.svg,/icon-192.png,/icon-512.png,/icon-maskable-512.png,/apple-touch-icon.png"
 
   web:
-    image: ghcr.io/livinduck/murmur-web:0.26.1-patch.1-904759500418b472564a6598fe5e6f3038003d5e@sha256:890cbf4efa98274b9b7ea64b91c61ff71d321dedf7803a71247f833fafdbbeec
+    image: ghcr.io/livinduck/murmur-web:0.26.2-patch.1-904759500418b472564a6598fe5e6f3038003d5e@sha256:890cbf4efa98274b9b7ea64b91c61ff71d321dedf7803a71247f833fafdbbeec
     user: "1000:1000"
     init: true
     restart: on-failure

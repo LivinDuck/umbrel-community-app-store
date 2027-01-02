@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur Web
-version: "0.26.1-patch.1"
+version: "0.26.2-patch.1"
 tagline: A web interface for your existing Hermes agents
 description: >-
   Murmur's web interface without a bundled Hermes instance. Requires a separate
@@ -36,7 +36,7 @@ releaseNotes: >-
   Your saved connections stay in place.
 
 
-  https://github.com/getumbrel/murmur/releases/tag/v0.26.1
+  https://github.com/getumbrel/murmur/releases/tag/v0.26.2
 developer: Umbrel
 website: https://github.com/getumbrel/murmur
 dependencies:
