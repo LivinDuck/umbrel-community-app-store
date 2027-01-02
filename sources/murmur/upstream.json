@@ -1,6 +1,6 @@
 {
   "version": "0.26.2",
-  "commit": "4e29c8b8597f9ecbb5c21666b56d21cd5b48d76",
+  "commit": "4e29c8b8597f9ec2bb5c21666b56d21cd5b48d76",
   "image": "ghcr.io/getumbrel/murmur:v0.26.2@sha256:0560734228d2c7034d5b77373628f12d9d47346dc4986533fec5464525626d4d",
   "packageVersion": "0.26.2-patch.1"
 }
